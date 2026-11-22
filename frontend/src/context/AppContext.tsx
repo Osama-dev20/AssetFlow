@@ -441,13 +441,15 @@ const restoreSession = async () => {
       .catch(error => showToast('تعذر تحديث حالة الأصل', String(error), 'danger'));
   };
 
-  // Work-order endpoints are not present in the supplied Laravel routes.
-  // Never fabricate a successful server-side creation or status change.
+  // Legacy dashboard actions cannot submit the Sprint 4 issue-based payload.
+  // Route users to the dedicated Work Orders page instead of creating mock data.
   const addWorkOrder = (_orderData: Partial<WorkOrder>) => {
-    showToast('أوامر العمل غير متصلة بعد', 'يجب توفير Work Orders API من فريق Backend', 'danger');
+    showToast('إنشاء أمر العمل', 'افتح صفحة أوامر العمل واختر بلاغًا موجودًا لإنشاء الأمر', 'info');
+    setCurrentPage('work-orders');
   };
   const updateWorkOrderStatus = (_id: string, _status: WorkOrderStatus) => {
-    showToast('لا يمكن تحديث أمر العمل', 'الخادم لا يوفر مسار تحديث أوامر العمل بعد', 'danger');
+    showToast('تحديث أمر العمل', 'استخدم صفحة أوامر العمل لتحديث الحالة عبر API', 'info');
+    setCurrentPage('work-orders');
   };
 
   const updateServiceStatus = (_id: string, _status: 'stable' | 'at_risk' | 'down') => {
@@ -541,8 +543,9 @@ const restoreSession = async () => {
   };
 
   const createWorkOrderFromIssue = (_issueId: string): WorkOrder => {
-    showToast('تعذر إنشاء أمر عمل', 'هذه العملية تتطلب Endpoint غير موجود في نسخة Backend', 'danger');
-    throw new Error('Work order API is not available in the supplied backend');
+    showToast('إنشاء أمر عمل', 'انتقل إلى صفحة أوامر العمل واختر البلاغ المطلوب', 'info');
+    setCurrentPage('work-orders');
+    throw new Error('Create work orders through the Work Orders page');
   };
 
   // Changing the displayed role must never impersonate another authenticated user.

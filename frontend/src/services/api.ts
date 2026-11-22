@@ -77,9 +77,11 @@ export const apiRequest = async (
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(
-      data?.message || `Request failed with status ${response.status}`
-    );
+    const fieldErrors = data?.errors && typeof data.errors === 'object'
+      ? Object.entries(data.errors).map(([field, messages]) => `${field}: ${Array.isArray(messages) ? messages.join(', ') : String(messages)}`).join(' | ')
+      : '';
+    const message = [data?.message || `Request failed with status ${response.status}`, fieldErrors].filter(Boolean).join(' — ');
+    throw new Error(`${response.status}: ${message}`);
   }
 
   return data;
