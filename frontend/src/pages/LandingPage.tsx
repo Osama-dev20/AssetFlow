@@ -196,19 +196,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenReportFault }) =
     },
     {
       num: '04',
-      title: language === 'en' ? 'Execute & Certify' : 'نفّذ وتحقق',
-      sub: language === 'en' ? 'Work Order to Verified Close' : 'أمر عمل حتى التأكيد',
+      title: language === 'en' ? 'Execute & Document' : 'نفّذ ووثّق',
+      sub: language === 'en' ? 'Mobile WO to Asset History' : 'أمر عمل حتى سجل الأصل',
       desc: language === 'en'
-        ? 'Work order reaches technician phone with reserved parts list. Ticket cannot close without proof of operational test and verified service stabilization.'
-        : 'يصل أمر العمل لهاتف الفني الأنسب مع قطع الغيار المطلوبة، ولا يُغلق البلاغ إلا بعد إجراء اختبار التشغيل والتأكد من استقرار الخدمة الحرجة.',
+        ? 'Manager issues work order from the fault report and assigns a team technician. Technician executes on mobile, documents diagnosis and repair notes, and finalizes the order directly into the asset maintenance history log.'
+        : 'ينشئ المدير أمر العمل من البلاغ ويعيّن فنيًا من فريقه، يبدأ الفني التنفيذ من جواله، يكتب التشخيص وملاحظات الإصلاح ثم يكمل الأمر، فيظهر في سجل صيانة الأصل.',
       items: language === 'en' ? [
-        { name: 'Assigned to: Ahmed Khalil (Senior Mechanic)', status: 'Dispatched', color: 'text-blue-400' },
-        { name: 'Mechanical Seal Kit reserved from warehouse', status: 'Issued', color: 'text-emerald-400' },
-        { name: 'Commissioning test & pressure OK', status: 'Closed & Verified', color: 'text-emerald-400' }
+        { name: 'WO-1042 assigned to Samer Odeh', status: 'In Progress', color: 'text-amber-400' },
+        { name: 'Diagnosis & 45mm seal replacement recorded', status: 'Documented', color: 'text-teal-400' },
+        { name: 'Finalized into Asset Maintenance History Log', status: 'Completed', color: 'text-emerald-400' }
       ] : [
-        { name: 'إسناد الأمر للفني: أحمد خليل (فني أول ميكانيك)', status: 'تم الإسناد', color: 'text-blue-400' },
-        { name: 'حجز طقم الجوان الميكانيكي من المستودع', status: 'تم الصرف', color: 'text-emerald-400' },
-        { name: 'فحص ما بعد الصيانة وتأكيد استقرار الضغط', status: 'مغلق وموثق', color: 'text-emerald-400' }
+        { name: 'إسناد أمر العمل WO-1042 للفني سامر عودة', status: 'قيد التنفيذ', color: 'text-amber-400' },
+        { name: 'توثيق التشخيص واستبدال مانع التسرب 45mm', status: 'تم التوثيق', color: 'text-teal-400' },
+        { name: 'اكتمال الأمر وانتقاله لسجل صيانة الأصل', status: 'مكتمل وموثق', color: 'text-emerald-400' }
       ]
     }
   ];
@@ -282,6 +282,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenReportFault }) =
       a: 'Yes, absolutely. The platform is architected for multi-site organizations, letting you monitor pumping stations, hospitals, and industrial hubs from a centralized screen with granular access control.'
     },
     {
+      q: 'Can I view the history of every asset?',
+      a: 'Yes, every asset in AssetFlow has two comprehensive history logs: an Incident Reports Log (showing all previous issues with links to corresponding work orders) and a Maintenance History Log (showing completed work orders with diagnosis, repairs, and technician info).'
+    },
+    {
       q: 'Is the platform mobile and tablet friendly?',
       a: 'Yes, it is super responsive and 100% compatible with phones and tablets, allowing technicians to scan QR tags, inspect daily work orders, and log photo repairs on-site.'
     },
@@ -301,6 +305,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenReportFault }) =
     {
       q: 'هل يناسب AssetFlow منشأة تمتلك عدة مواقع جغرافية متباعدة؟',
       a: 'نعم تمامًا. النظام مبني هيكليًا ليدعم المؤسسات متعددة المواقع (Multi-site)، بحيث يمكنك متابعة محطات الضخ، المستشفيات، والمصانع من شاشة مركزية واحدة مع تخصيص صلاحيات لكل موقع.'
+    },
+    {
+      q: 'هل أرى تاريخ كل أصل؟',
+      a: 'نعم، لكل أصل في AssetFlow سجلان تاريخيان كاملان: سجل البلاغات (يعرض كافة البلاغات السابقة مع روابط أوامر العمل المقابلة) وسجل الصيانة (يعرض أوامر العمل المكتملة فقط مع ما شُخّص وما أُصلح واسم الفني المنفذ).'
     },
     {
       q: 'هل يعمل النظام على الهواتف والأجهزة اللوحية؟',

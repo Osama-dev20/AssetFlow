@@ -1,516 +1,596 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
-  ArrowRight, ArrowLeft, ShieldAlert, Wrench, QrCode, Clock, 
-  Activity, CheckCircle2, AlertTriangle, Calendar, 
-  Cpu, FileText, Package, ChevronRight, X, Printer 
+  ArrowLeft, ArrowRight, ShieldAlert, CheckCircle2, AlertTriangle, 
+  Clock, Wrench, Activity, Box, Download, Layers, RotateCcw, 
+  ExternalLink, ChevronLeft, ChevronRight, FileText, Check
 } from 'lucide-react';
-import { AssetStatus } from '../types';
+import { soundManager } from '../lib/soundEffects';
+import { WorkOrder, Issue } from '../types';
 
-export const AssetDetailPage: React.FC<{ onOpenNewOrderForAsset?: (assetId: string) => void }> = ({
-  onOpenNewOrderForAsset
-}) => {
+interface AssetDetailPageProps {
+  onOpenNewOrderForAsset?: (assetId: string) => void;
+}
+
+export const AssetDetailPage: React.FC<AssetDetailPageProps> = ({ onOpenNewOrderForAsset }) => {
   const { 
     selectedAssetId, 
     assets, 
     setCurrentPage, 
     workOrders, 
-    updateAssetStatus, 
-    showToast,
+    issues,
+    openIssueDetail,
     language 
   } = useApp();
 
   const isEn = language === 'en';
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'history' | 'parts'>('overview');
-  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
-
-  // Current Asset
   const asset = assets.find((a) => a.id === selectedAssetId) || assets[0];
 
-  if (!asset) {
-    return (
-      <div className={`p-8 text-center text-white ${isEn ? 'font-sans' : 'font-arabic'}`}>
-        <div>{isEn ? 'Requested asset not found' : 'لم يتم العثور على الأصل المطلوب'}</div>
-        <button onClick={() => setCurrentPage('assets')} className="mt-4 text-blue-400 underline cursor-pointer">
-          {isEn ? 'Back to Asset Registry' : 'العودة لسجل الأصول'}
-        </button>
-      </div>
-    );
-  }
+  // 4 Tabs (Sprint 5.1 & 5.2): Overview / Issues Log / Maintenance History / Parts
+  const [activeTab, setActiveTab] = useState<'overview' | 'issues_log' | 'maintenance_history' | 'parts'>('overview');
 
-  // Related work orders
-  const assetOrders = workOrders.filter((wo) => wo.assetId === asset.id || wo.assetCode === asset.code);
+  // Issues Log Pagination (5 items per page as specified in Sprint 5.1)
+  const [issuesPage, setIssuesPage] = useState<number>(1);
+  const itemsPerPage = 5;
+
+  // Simulator Mode ⚙
+  const [simulatorMode, setSimulatorMode] = useState<'normal' | 'loading' | 'error' | 'empty'>('normal');
+
+  // All issues reported against this asset
+  const assetIssues = issues.filter((i) => i.assetId === asset.id || i.assetCode === asset.code);
+  const totalIssuesCount = assetIssues.length;
+  const totalIssuesPages = Math.ceil(totalIssuesCount / itemsPerPage) || 1;
+  const paginatedIssues = assetIssues.slice((issuesPage - 1) * itemsPerPage, issuesPage * itemsPerPage);
+
+  // Completed work orders ONLY for this asset (Sprint 5.2)
+  const completedOrders = workOrders.filter((wo) => 
+    (wo.assetId === asset.id || wo.assetCode === asset.code) && 
+    wo.status === 'completed'
+  );
+
+  // Active work order if any exists on this asset
+  const activeOrderOnAsset = workOrders.find((wo) => 
+    (wo.assetId === asset.id || wo.assetCode === asset.code) && 
+    wo.status === 'in_progress'
+  );
 
   return (
-    <div className={`p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full ${isEn ? 'text-left font-sans' : 'text-right font-arabic'}`}>
-      {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs text-[#8696AE]">
-        <button onClick={() => setCurrentPage('dashboard')} className="hover:text-white transition-colors cursor-pointer">
-          {isEn ? 'Dashboard' : 'لوحة القيادة'}
-        </button>
-        <span>/</span>
-        <button onClick={() => setCurrentPage('assets')} className="hover:text-white transition-colors cursor-pointer">
-          {isEn ? 'Asset Registry' : 'سجل الأصول'}
-        </button>
-        <span>/</span>
-        <span className="text-white font-semibold mono">{asset.code}</span>
-      </nav>
-
-      {/* Asset Header Info Card */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] flex flex-wrap items-center justify-between gap-6">
-        <div className="flex items-center gap-4 min-w-0">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-700 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-lg">
-            <Cpu size={28} />
-          </div>
-
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="mono text-xs font-bold text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-md border border-blue-500/25">
-                {asset.code}
-              </span>
-              <h1 className="text-xl sm:text-2xl font-black text-white truncate">
-                {isEn ? (asset.nameEn || asset.name) : asset.name}
-              </h1>
-              
-              {/* Status Pill */}
-              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
-                asset.status === 'operational'
-                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                  : asset.status === 'maintenance'
-                  ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                  : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
-              }`}>
-                <span className={`w-2 h-2 rounded-full ${
-                  asset.status === 'operational' ? 'bg-emerald-400' :
-                  asset.status === 'maintenance' ? 'bg-amber-400' : 'bg-rose-400'
-                }`} />
-                {asset.status === 'operational' 
-                  ? (isEn ? 'Operational' : 'يعمل بكفاءة') 
-                  : asset.status === 'maintenance' 
-                  ? (isEn ? 'Under Maintenance' : 'تحت الصيانة') 
-                  : (isEn ? 'Stopped' : 'متوقف')}
-              </span>
-            </div>
-
-            <div className="text-xs text-[#8696AE] mt-1.5 flex items-center gap-3 flex-wrap">
-              <span>{isEn ? (asset.siteNameEn || asset.siteName) : asset.siteName}</span>
-              <span>•</span>
-              <span>{isEn ? (asset.locationDetailsEn || asset.locationDetails) : asset.locationDetails}</span>
-              <span>•</span>
-              <span className="text-rose-400 font-bold mono">
-                {isEn ? `Impact Priority: ${asset.priorityScore}` : `أولوية التأثير: ${asset.priorityScore}`}
-              </span>
-            </div>
-          </div>
+    <div className={`p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 ${isEn ? 'text-left font-sans' : 'text-right font-arabic'}`}>
+      
+      {/* ⚙ SPRINT 5 STATE SIMULATOR BANNER */}
+      <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#0B1222] border border-[#22304D] text-xs">
+        <div className="flex items-center gap-2 text-[#A3B1C6]">
+          <span className="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold">⚙</span>
+          <span className="font-semibold text-white">
+            {isEn ? 'Asset History Simulator (Sprint 5)' : 'محاكي سجلات الأصل (Sprint 5)'}
+          </span>
+          <span className="text-[#64748B] hidden sm:inline">|</span>
+          <span className="text-[#8696AE] hidden sm:inline">
+            {isEn ? 'Test issues pagination, empty history & error states' : 'اختبر ترقيم صفحات البلاغات وحالات السجل الفارغ'}
+          </span>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-1.5">
           <button
-            onClick={() => setIsQrModalOpen(true)}
-            className="h-10 px-3.5 rounded-xl border border-[#26324A] bg-[#0B1222] text-[#C3CEDF] hover:text-white hover:border-blue-500/50 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
-            title={isEn ? 'Print QR Asset Tag' : 'طباعة رمز الاستجابة السريعة QR'}
+            onClick={() => setSimulatorMode('normal')}
+            className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+              simulatorMode === 'normal' ? 'bg-blue-600 text-white' : 'text-[#8696AE] bg-[#121B30]'
+            }`}
           >
-            <QrCode size={15} />
-            <span>{isEn ? 'QR Tag' : 'كود QR'}</span>
+            {isEn ? 'Normal' : 'طبيعي'}
           </button>
-
           <button
-            onClick={() => {
-              const next: AssetStatus = asset.status === 'operational' ? 'maintenance' : 'operational';
-              updateAssetStatus(asset.id, next);
-            }}
-            className="h-10 px-4 rounded-xl border border-[#26324A] bg-[#0B1222] text-[#C3CEDF] hover:text-white text-xs font-semibold transition-all cursor-pointer"
+            onClick={() => setSimulatorMode('loading')}
+            className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+              simulatorMode === 'loading' ? 'bg-amber-600 text-white' : 'text-[#8696AE] bg-[#121B30]'
+            }`}
           >
-            {asset.status === 'operational' 
-              ? (isEn ? 'Set to Maintenance' : 'تحويل لحالة الصيانة') 
-              : (isEn ? 'Set to Operational' : 'تعيين كـ يعمل')}
+            {isEn ? 'Loading' : 'تحميل'}
           </button>
-
           <button
-            onClick={() => {
-              if (onOpenNewOrderForAsset) onOpenNewOrderForAsset(asset.id);
-              else setCurrentPage('work-orders');
-            }}
-            className="h-10 px-5 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 text-white font-bold text-xs hover:brightness-110 shadow-lg shadow-blue-600/25 transition-all flex items-center gap-1.5 cursor-pointer"
+            onClick={() => setSimulatorMode('error')}
+            className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+              simulatorMode === 'error' ? 'bg-rose-600 text-white' : 'text-[#8696AE] bg-[#121B30]'
+            }`}
           >
-            <Wrench size={15} />
-            <span>{isEn ? 'New Work Order' : 'إنشاء أمر عمل'}</span>
+            {isEn ? 'Error' : 'خطأ'}
+          </button>
+          <button
+            onClick={() => setSimulatorMode('empty')}
+            className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+              simulatorMode === 'empty' ? 'bg-purple-600 text-white' : 'text-[#8696AE] bg-[#121B30]'
+            }`}
+          >
+            {isEn ? 'Empty' : 'سجل فارغ'}
           </button>
         </div>
       </div>
 
-      {/* Tabs Switcher */}
-      <div className="flex items-center gap-2 border-b border-[#1E2A44] pb-2 text-xs sm:text-sm font-semibold">
+      {/* Top Breadcrumb & Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-[#1E2A44]">
         <button
-          onClick={() => setActiveTab('overview')}
-          className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
+          onClick={() => {
+            soundManager.playButtonClick();
+            setCurrentPage('assets');
+          }}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-blue-400 hover:text-white transition-colors cursor-pointer"
+        >
+          {isEn ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
+          <span>{isEn ? 'Back to Asset Registry' : 'العودة إلى سجل الأصول'}</span>
+        </button>
+
+        <div className="flex items-center gap-2">
+          <span className="mono text-xs px-2.5 py-1 rounded-full bg-[#16213A] text-[#8696AE] border border-[#26324A]">
+            {asset.code}
+          </span>
+          <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+            asset.status === 'operational'
+              ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+              : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+          }`}>
+            {asset.status === 'operational' ? (isEn ? 'Operational' : 'يعمل') : (isEn ? 'Under Maintenance' : 'تحت الصيانة')}
+          </span>
+        </div>
+      </div>
+
+      {/* Asset Title & Subtitle */}
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-black text-white">
+          {isEn ? (asset.nameEn || asset.name) : asset.name}
+        </h1>
+        <p className="text-xs sm:text-sm text-[#A3B1C6] mt-1">
+          {asset.category} · {asset.siteName} — {asset.locationDetails}
+        </p>
+      </div>
+
+      {/* 4 TABS SWITCHER (Sprint 5.1 & 5.2) */}
+      <div className="flex items-center gap-2 border-b border-[#1E2A44] pb-2 text-xs sm:text-sm font-semibold overflow-x-auto">
+        <button
+          onClick={() => {
+            soundManager.playCardSwitch();
+            setActiveTab('overview');
+          }}
+          className={`px-4 py-2 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
             activeTab === 'overview'
               ? 'bg-[#1E2A44] text-white shadow-sm'
               : 'text-[#8696AE] hover:text-white'
           }`}
         >
-          {isEn ? 'Overview & Specifications' : 'نظرة عامة والمواصفات'}
+          {isEn ? 'Overview' : 'نظرة عامة'}
         </button>
+
+        {/* Sprint 5.1 Tab: Issues Log */}
         <button
-          onClick={() => setActiveTab('history')}
-          className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
-            activeTab === 'history'
-              ? 'bg-[#1E2A44] text-white shadow-sm'
+          onClick={() => {
+            soundManager.playCardSwitch();
+            setActiveTab('issues_log');
+          }}
+          className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+            activeTab === 'issues_log'
+              ? 'bg-blue-600 text-white shadow-sm'
               : 'text-[#8696AE] hover:text-white'
           }`}
         >
-          <span>{isEn ? 'Maintenance & Incident History' : 'سجل الصيانة والأعطال'}</span>
-          <span className="mono text-[10px] px-1.5 py-0.2 rounded-full bg-[#16213A] text-blue-400">
-            {assetOrders.length}
+          <span>{isEn ? 'Issues Log' : 'سجل البلاغات'}</span>
+          <span className="mono text-[10px] px-1.5 py-0.2 rounded-full bg-blue-500/30 text-white">
+            {simulatorMode === 'empty' ? 0 : totalIssuesCount}
           </span>
         </button>
+
+        {/* Sprint 5.2 Tab: Maintenance History */}
         <button
-          onClick={() => setActiveTab('parts')}
-          className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
+          onClick={() => {
+            soundManager.playCardSwitch();
+            setActiveTab('maintenance_history');
+          }}
+          className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+            activeTab === 'maintenance_history'
+              ? 'bg-teal-600 text-white shadow-sm'
+              : 'text-[#8696AE] hover:text-white'
+          }`}
+        >
+          <span>{isEn ? 'Maintenance History' : 'سجل الصيانة'}</span>
+          <span className="mono text-[10px] px-1.5 py-0.2 rounded-full bg-teal-500/30 text-white">
+            {simulatorMode === 'empty' ? 0 : completedOrders.length}
+          </span>
+        </button>
+
+        <button
+          onClick={() => {
+            soundManager.playCardSwitch();
+            setActiveTab('parts');
+          }}
+          className={`px-4 py-2 rounded-xl transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
             activeTab === 'parts'
               ? 'bg-[#1E2A44] text-white shadow-sm'
               : 'text-[#8696AE] hover:text-white'
           }`}
         >
-          <span>{isEn ? 'Spare Parts & Inventory' : 'قطع الغيار والمخزون'}</span>
+          <span>{isEn ? 'Spare Parts' : 'قطع الغيار'}</span>
           <span className="mono text-[10px] px-1.5 py-0.2 rounded-full bg-[#16213A] text-teal-400">
             {asset.parts.length}
           </span>
         </button>
       </div>
 
-      {/* TAB 1: OVERVIEW */}
-      {activeTab === 'overview' && (
-        <div className="space-y-6">
-          {/* Key Reliability Metrics */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-[#0F1729] border border-[#1E2A44]">
-              <div className="flex items-center gap-2 text-xs text-[#8696AE] mb-1">
-                <Clock size={15} className="text-blue-400" />
-                <span>{isEn ? 'Cumulative Runtime' : 'ساعات التشغيل التراكمية'}</span>
-              </div>
-              <div className="text-2xl font-bold text-white mono">
-                {asset.operatingHours.toLocaleString()} {isEn ? 'hours' : 'ساعة'}
-              </div>
-              <div className="text-[11px] text-[#A3B1C6] mt-0.5">
-                {isEn ? `Since installation on ${asset.installDate}` : `منذ التركيب بتاريخ ${asset.installDate}`}
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#0F1729] border border-[#1E2A44]">
-              <div className="flex items-center gap-2 text-xs text-[#8696AE] mb-1">
-                <Activity size={15} className="text-emerald-400" />
-                <span>{isEn ? 'Mean Time Between Failures (MTBF)' : 'متوسط وقت ما بين الأعطال (MTBF)'}</span>
-              </div>
-              <div className="text-2xl font-bold text-white mono">
-                {asset.mtbfHours} {isEn ? 'hours' : 'ساعة'}
-              </div>
-              <div className="text-[11px] text-emerald-400 mt-0.5 font-medium">
-                {isEn ? 'High Reliability Tier' : 'معدل اعتمادية مرتفع'}
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#0F1729] border border-[#1E2A44]">
-              <div className="flex items-center gap-2 text-xs text-[#8696AE] mb-1">
-                <Wrench size={15} className="text-amber-400" />
-                <span>{isEn ? 'Mean Time to Repair (MTTR)' : 'متوسط وقت الإصلاح (MTTR)'}</span>
-              </div>
-              <div className="text-2xl font-bold text-white mono">
-                {asset.mttrHours} {isEn ? 'hours' : 'ساعة'}
-              </div>
-              <div className="text-[11px] text-[#A3B1C6] mt-0.5">
-                {isEn ? 'On-site spare parts readiness' : 'جاهزية قطع الغيار في الموقع'}
-              </div>
-            </div>
+      {/* SIMULATOR RENDERING FOR HISTORICAL TABS */}
+      {simulatorMode === 'loading' && (activeTab === 'issues_log' || activeTab === 'maintenance_history') ? (
+        <div className="p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] animate-pulse space-y-3">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-14 bg-[#141E33] rounded-xl" />
+          ))}
+        </div>
+      ) : simulatorMode === 'error' && (activeTab === 'issues_log' || activeTab === 'maintenance_history') ? (
+        <div className="p-8 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex flex-col items-center justify-center text-center gap-3">
+          <AlertTriangle size={32} className="text-rose-400" />
+          <div className="font-bold text-white text-base">
+            {isEn ? 'Failed to fetch asset history records' : 'تعذر تحميل السجل، يرجى المحاولة مرة أخرى'}
           </div>
+          <p className="text-xs text-rose-200/80 max-w-md">
+            {isEn 
+              ? 'Previous page records remain safe in view while retrying.' 
+              : 'فشل تحميل صفحة جديدة يُبقي الصفحة السابقة ظاهرة دون فقدان البيانات.'}
+          </p>
+          <button
+            onClick={() => setSimulatorMode('normal')}
+            className="h-9 px-5 rounded-xl bg-rose-500 text-slate-950 font-bold text-xs hover:bg-rose-400 transition-colors flex items-center gap-1.5 cursor-pointer shadow-md"
+          >
+            <RotateCcw size={14} />
+            <span>{isEn ? 'Retry Loading' : 'إعادة المحاولة'}</span>
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* TAB 1: OVERVIEW */}
+          {activeTab === 'overview' && (
+            <div className="space-y-6">
+              {/* Reliability Stats */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="p-4 rounded-xl bg-[#0F1729] border border-[#1E2A44]">
+                  <div className="flex items-center gap-2 text-xs text-[#8696AE] mb-1">
+                    <Clock size={15} className="text-blue-400" />
+                    <span>{isEn ? 'Cumulative Runtime' : 'ساعات التشغيل التراكمية'}</span>
+                  </div>
+                  <div className="text-2xl font-bold text-white mono">
+                    {asset.operatingHours.toLocaleString()} {isEn ? 'hours' : 'ساعة'}
+                  </div>
+                </div>
 
-          {/* Technical Specifications & Linked Service */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Tech Specs */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-4">
-              <h3 className="font-bold text-base text-white border-b border-[#1E2A44] pb-2">
-                {isEn ? 'Technical Specifications' : 'المواصفات الفنية والهندسية'}
-              </h3>
-              
-              <div className="space-y-2.5 text-xs sm:text-sm">
-                <div className="flex justify-between py-1.5 border-b border-[#1A2440]">
-                  <span className="text-[#8696AE]">{isEn ? 'Manufacturer:' : 'الشركة المصنعة:'}</span>
-                  <span className="font-semibold text-white">{asset.manufacturer}</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-[#1A2440]">
-                  <span className="text-[#8696AE]">{isEn ? 'Model:' : 'الموديل والطراز:'}</span>
-                  <span className="font-semibold text-white mono">{asset.model}</span>
-                </div>
-                {asset.powerRating && (
-                  <div className="flex justify-between py-1.5 border-b border-[#1A2440]">
-                    <span className="text-[#8696AE]">{isEn ? 'Power Rating:' : 'القدرة الكهربائية:'}</span>
-                    <span className="font-semibold text-white mono">{asset.powerRating}</span>
+                <div className="p-4 rounded-xl bg-[#0F1729] border border-[#1E2A44]">
+                  <div className="flex items-center gap-2 text-xs text-[#8696AE] mb-1">
+                    <Activity size={15} className="text-emerald-400" />
+                    <span>{isEn ? 'MTBF (Reliability)' : 'متوسط وقت ما بين الأعطال (MTBF)'}</span>
                   </div>
-                )}
-                {asset.capacity && (
-                  <div className="flex justify-between py-1.5 border-b border-[#1A2440]">
-                    <span className="text-[#8696AE]">{isEn ? 'Capacity / Flow:' : 'السعة والتدفق:'}</span>
-                    <span className="font-semibold text-white mono">{asset.capacity}</span>
+                  <div className="text-2xl font-bold text-white mono">
+                    {asset.mtbfHours} {isEn ? 'hours' : 'ساعة'}
                   </div>
-                )}
-                <div className="flex justify-between py-1.5 border-b border-[#1A2440]">
-                  <span className="text-[#8696AE]">{isEn ? 'Warranty Expiry:' : 'تاريخ انتهاء الضمان:'}</span>
-                  <span className="font-semibold text-white mono">{asset.warrantyExpiry}</span>
                 </div>
-                <div className="flex justify-between py-1.5">
-                  <span className="text-[#8696AE]">{isEn ? 'Last Scheduled Maintenance:' : 'آخر صيانة دورية:'}</span>
-                  <span className="font-semibold text-white mono">{asset.lastMaintenance}</span>
+
+                <div className="p-4 rounded-xl bg-[#0F1729] border border-[#1E2A44]">
+                  <div className="flex items-center gap-2 text-xs text-[#8696AE] mb-1">
+                    <Wrench size={15} className="text-amber-400" />
+                    <span>{isEn ? 'MTTR (Repair)' : 'متوسط وقت الإصلاح (MTTR)'}</span>
+                  </div>
+                  <div className="text-2xl font-bold text-white mono">
+                    {asset.mttrHours} {isEn ? 'hours' : 'ساعة'}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Critical Service Dependency */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-4">
-              <h3 className="font-bold text-base text-white border-b border-[#1E2A44] pb-2 flex items-center justify-between">
-                <span>{isEn ? 'Linked Critical Service' : 'الخدمة الحرجة المرتبطة'}</span>
-                <span className="text-xs text-rose-400 font-normal">{isEn ? 'Elevated Priority' : 'أولوية مضاعفة'}</span>
-              </h3>
-
-              {(asset.criticalServiceName || asset.criticalServiceNameEn) ? (
-                <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-2">
-                    <div className="flex items-center gap-2 text-rose-300 font-bold text-sm">
-                      <ShieldAlert size={18} />
-                      <span>{isEn ? (asset.criticalServiceNameEn || asset.criticalServiceName) : asset.criticalServiceName}</span>
+              {/* Technical Specifications */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-3">
+                  <h3 className="font-bold text-sm text-white border-b border-[#1E2A44] pb-2">
+                    {isEn ? 'Technical Specifications' : 'المواصفات الفنية والهندسية'}
+                  </h3>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between py-1 border-b border-[#1A2440]">
+                      <span className="text-[#8696AE]">الشركة المصنعة:</span>
+                      <span className="font-semibold text-white">{asset.manufacturer}</span>
                     </div>
-                    <p className="text-xs text-[#C3CEDF] leading-relaxed">
-                      {isEn 
-                        ? 'Any downtime of this unit directly risks water or power supply. The AI priority score is boosted based on this blast radius.' 
-                        : 'أي توقف لهذا الأصل يؤثر مباشرة على تزويد المياه أو الطاقة الحيوية. يتم احتساب الأولوية بناءً على هذا الأثر.'}
+                    <div className="flex justify-between py-1 border-b border-[#1A2440]">
+                      <span className="text-[#8696AE]">الموديل:</span>
+                      <span className="font-semibold text-white mono">{asset.model}</span>
+                    </div>
+                    <div className="flex justify-between py-1">
+                      <span className="text-[#8696AE]">القدرة الكهربائية:</span>
+                      <span className="font-semibold text-white mono">{asset.powerRating || '—'}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-3">
+                  <h3 className="font-bold text-sm text-white border-b border-[#1E2A44] pb-2">
+                    {isEn ? 'Linked Critical Service' : 'الخدمة الحرجة المرتبطة'}
+                  </h3>
+                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs space-y-2">
+                    <div className="font-bold text-rose-300 flex items-center gap-2">
+                      <ShieldAlert size={16} />
+                      <span>{asset.criticalServiceName || (isEn ? 'Not linked to a critical service' : 'غير مرتبط بخدمة حرجة')}</span>
+                    </div>
+                    <p className="text-rose-200/80 leading-relaxed">
+                      أي توقف لهذا الأصل يؤثر مباشرة على تزويد المياه أو الطاقة الحيوية.
                     </p>
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
 
-                  <div className="p-3.5 rounded-xl bg-[#0B1222] border border-[#1A2440] text-xs space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#8696AE]">{isEn ? 'Standby Backup Status:' : 'حالة البديل الاحتياطي:'}</span>
-                      <span className={`font-bold ${asset.hasBackup ? 'text-emerald-400' : 'text-rose-400'}`}>
-                        {asset.hasBackup 
-                          ? (isEn ? 'Standby Backup Available' : 'متوفر بديل احتياطي') 
-                          : (isEn ? 'No Backup (Single Point of Failure)' : 'لا يوجد بديل (Single Point of Failure)')}
-                      </span>
-                    </div>
-                    {asset.backupAssetName && (
-                      <div className="flex items-center justify-between text-[#8696AE]">
-                        <span>{isEn ? 'Backup Unit:' : 'المعدة البديلة:'}</span>
-                        <span className="text-white truncate max-w-[200px]">{asset.backupAssetName}</span>
-                      </div>
-                    )}
-                  </div>
+          {/* TAB 2: SPRINT 5.1 ISSUES LOG (سجل البلاغات) */}
+          {activeTab === 'issues_log' && (
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#1E2A44]">
+                <div>
+                  <h3 className="font-bold text-base text-white">
+                    {isEn ? 'Asset Issues History Log' : 'سجل البلاغات'}
+                  </h3>
+                  <p className="text-xs text-[#8696AE]">
+                    {isEn 
+                      ? 'All reports logged on this asset, including those without a work order — newest first.' 
+                      : 'كل بلاغات هذا الأصل، بما فيها التي لم ينشأ لها أمر عمل — الأحدث أولاً.'}
+                  </p>
+                </div>
+                <span className="text-xs font-mono text-[#8696AE]">
+                  {simulatorMode === 'empty' ? '0 بلاغات' : `صفحة ${issuesPage} من ${totalIssuesPages} · ${totalIssuesCount} بلاغات`}
+                </span>
+              </div>
+
+              {simulatorMode === 'empty' || paginatedIssues.length === 0 ? (
+                <div className="py-12 text-center text-[#8696AE] text-xs">
+                  لا توجد بلاغات مسجلة لهذا الأصل حتى الآن.
                 </div>
               ) : (
-                <div className="py-8 text-center text-[#8696AE] text-xs space-y-3">
-                  <p>{isEn ? 'This machine is not currently linked to any critical service.' : 'هذا الأصل غير مرتبط بأي خدمة حرجة حتى الآن.'}</p>
+                <>
+                  {/* Issues Table */}
+                  <div className="rounded-xl border border-[#1E2A44] overflow-hidden">
+                    <table className={`w-full ${isEn ? 'text-left' : 'text-right'} border-collapse text-xs`}>
+                      <thead>
+                        <tr className="bg-[#0B1222] border-b border-[#1E2A44] text-[#8696AE]">
+                          <th className="py-3 px-4 font-bold">{isEn ? 'Report #' : 'البلاغ'}</th>
+                          <th className="py-3 px-4 font-bold">{isEn ? 'Description' : 'الوصف'}</th>
+                          <th className="py-3 px-4 font-bold">{isEn ? 'Status' : 'الحالة'}</th>
+                          <th className="py-3 px-4 font-bold">{isEn ? 'Reported Date' : 'تاريخ الإبلاغ'}</th>
+                          <th className="py-3 px-4 font-bold">{isEn ? 'Work Order' : 'أمر العمل'}</th>
+                          <th className="py-3 px-4 font-bold text-center">{isEn ? 'Action' : 'عرض'}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#1A253E]">
+                        {paginatedIssues.map((issue) => (
+                          <tr key={issue.id} className="hover:bg-[#121B30] transition-colors">
+                            <td className="py-3.5 px-4 mono font-extrabold text-blue-400">
+                              #{issue.number}
+                            </td>
+                            <td className="py-3.5 px-4 font-medium text-white max-w-xs truncate">
+                              {issue.description}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                issue.status === 'work_order_created'
+                                  ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30'
+                                  : issue.status === 'under_review'
+                                  ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                                  : 'bg-blue-500/15 text-blue-300 border border-blue-500/30'
+                              }`}>
+                                {issue.status === 'work_order_created' ? '● تحول لأمر عمل' : issue.status === 'under_review' ? '● قيد المراجعة' : '● تم الإبلاغ'}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4 text-[#8696AE] mono">
+                              {issue.reportedAt}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              {issue.workOrderId ? (
+                                <button
+                                  onClick={() => setCurrentPage('work-orders')}
+                                  className="mono font-bold text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+                                >
+                                  <span>{issue.workOrderId}</span>
+                                  <ExternalLink size={12} />
+                                </button>
+                              ) : (
+                                <span className="text-[#64748B] italic">لا يوجد</span>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4 text-center">
+                              <button
+                                onClick={() => openIssueDetail(issue.id)}
+                                className="h-7 px-2.5 rounded-lg border border-[#26324A] hover:bg-blue-600 hover:border-blue-500 text-[11px] font-bold text-white transition-colors cursor-pointer"
+                              >
+                                {isEn ? 'View Report' : 'عرض البلاغ'}
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Pagination Controls (Sprint 5.1) */}
+                  <div className="flex items-center justify-between pt-2 text-xs">
+                    <span className="text-[#8696AE]">
+                      صفحة {issuesPage} من {totalIssuesPages}
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        disabled={issuesPage <= 1}
+                        onClick={() => {
+                          soundManager.playButtonClick();
+                          setIssuesPage((p) => Math.max(1, p - 1));
+                        }}
+                        className="h-8 px-3 rounded-lg border border-[#26324A] hover:bg-[#16213A] disabled:opacity-30 disabled:cursor-not-allowed font-bold text-white transition-colors cursor-pointer flex items-center gap-1"
+                      >
+                        {isEn ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+                        <span>{isEn ? 'Previous' : 'السابق'}</span>
+                      </button>
+
+                      <button
+                        disabled={issuesPage >= totalIssuesPages}
+                        onClick={() => {
+                          soundManager.playButtonClick();
+                          setIssuesPage((p) => Math.min(totalIssuesPages, p + 1));
+                        }}
+                        className="h-8 px-3 rounded-lg border border-[#26324A] hover:bg-[#16213A] disabled:opacity-30 disabled:cursor-not-allowed font-bold text-white transition-colors cursor-pointer flex items-center gap-1"
+                      >
+                        <span>{isEn ? 'Next' : 'التالي'}</span>
+                        {isEn ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* TAB 3: SPRINT 5.2 MAINTENANCE HISTORY (سجل الصيانة) */}
+          {activeTab === 'maintenance_history' && (
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-4">
+              <div className="pb-2 border-b border-[#1E2A44]">
+                <h3 className="font-bold text-base text-white">
+                  {isEn ? 'Asset Maintenance History Log' : 'سجل الصيانة'}
+                </h3>
+                <p className="text-xs text-[#8696AE]">
+                  {isEn 
+                    ? 'Completed work orders only: what was diagnosed, what was repaired, and who executed — read-only.' 
+                    : 'أوامر العمل المكتملة فقط: ماذا شُخّص، وماذا أُصلح، ومن نفّذ — للقراءة فقط.'}
+                </p>
+              </div>
+
+              {/* Active Order Notice Banner (Sprint 5.2 requirement) */}
+              {activeOrderOnAsset && simulatorMode !== 'empty' && (
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <Clock size={16} className="text-amber-400 shrink-0" />
+                    <span>
+                      {isEn 
+                        ? `Work Order ${activeOrderOnAsset.code} is currently in progress on this asset — will appear here after completion.` 
+                        : `أمر العمل ${activeOrderOnAsset.code} قيد التنفيذ على هذا الأصل — يظهر هنا بعد إكماله.`}
+                    </span>
+                  </div>
                   <button
-                    onClick={() => setCurrentPage('services')}
-                    className="px-4 py-2 rounded-xl bg-[#16213A] text-blue-400 font-semibold text-xs hover:bg-[#1E2A44] cursor-pointer"
+                    onClick={() => setCurrentPage('work-orders')}
+                    className="font-bold underline text-amber-200 hover:text-white shrink-0 cursor-pointer"
                   >
-                    {isEn ? 'Link to Critical Service Now' : 'ربط بخدمة حرجة الآن'}
+                    {isEn ? 'View Order →' : 'عرض الأمر ←'}
                   </button>
                 </div>
               )}
-            </div>
-          </div>
-        </div>
-      )}
 
-      {/* TAB 2: MAINTENANCE HISTORY */}
-      {activeTab === 'history' && (
-        <div className="rounded-2xl bg-[#0F1729] border border-[#1E2A44] p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[#1E2A44]">
-            <h3 className="font-bold text-base text-white">
-              {isEn ? 'Work Order History & Field Dispatches' : 'سجل أوامر العمل وتاريخ التدخلات'}
-            </h3>
-            <span className="text-xs text-[#8696AE]">
-              {assetOrders.length} {isEn ? 'orders logged' : 'أوامر عمل مسجلة'}
-            </span>
-          </div>
+              {simulatorMode === 'empty' || completedOrders.length === 0 ? (
+                <div className="py-12 text-center text-[#8696AE] text-xs">
+                  لا توجد أعمال صيانة مكتملة لهذا الأصل حتى الآن.
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {completedOrders.map((wo) => (
+                    <div 
+                      key={wo.id}
+                      className="p-5 rounded-2xl bg-[#0B1222] border border-[#1E2A44] space-y-3"
+                    >
+                      {/* Top Header of WO Card */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A253E] pb-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="mono font-black text-sm text-blue-400">{wo.code}</span>
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                            مكتمل
+                          </span>
+                          <span className="text-xs text-[#8696AE] mono">
+                            من البلاغ #{wo.issueNumber ?? wo.issueId ?? ''}
+                          </span>
+                        </div>
 
-          {assetOrders.length > 0 ? (
-            <div className="space-y-3">
-              {assetOrders.map((wo) => (
-                <div
-                  key={wo.id}
-                  onClick={() => setCurrentPage('work-orders')}
-                  className={`p-4 rounded-xl bg-[#0B1222] border border-[#1A2440] hover:border-blue-500/40 transition-all cursor-pointer flex flex-wrap items-center justify-between gap-3 ${isEn ? 'text-left' : 'text-right'}`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                      wo.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400' :
-                      wo.status === 'in_progress' ? 'bg-amber-500/20 text-amber-400' : 'bg-blue-500/20 text-blue-400'
-                    }`}>
-                      <Wrench size={18} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-white">
-                          {isEn ? (wo.titleEn || wo.title) : wo.title}
-                        </span>
-                        <span className="mono text-xs text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">
-                          {wo.code}
-                        </span>
+                        <div className="flex items-center gap-4 text-xs text-[#8696AE]">
+                          <span className="mono">
+                            {wo.completedAt ? `اكتمل ${wo.completedAt}` : 'تاريخ الإكمال غير متوفر'}
+                          </span>
+                          <button
+                            onClick={() => setCurrentPage('work-orders')}
+                            className="text-xs font-bold text-blue-400 hover:underline cursor-pointer"
+                          >
+                            عرض أمر العمل
+                          </button>
+                        </div>
                       </div>
-                      <div className="text-xs text-[#8696AE] mt-1 flex items-center gap-3">
-                        <span>{isEn ? 'Assigned To: ' : 'المسند إليه: '}{isEn ? (wo.assignedTo?.nameEn || wo.assignedTo?.name || 'Unassigned') : (wo.assignedTo?.name || 'غير محدد')}</span>
-                        <span>•</span>
-                        <span className="mono">{wo.createdAt}</span>
+
+                      {/* Diagnosis & Repair Details */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div className="space-y-1">
+                          <span className="text-[11px] font-bold text-[#8696AE] block uppercase">
+                            التشخيص:
+                          </span>
+                          <p className="text-[#C3CEDF] leading-relaxed">
+                            {wo.diagnosis || (
+                              <span className="text-[#64748B] italic">التشخيص غير متوفر</span>
+                            )}
+                          </p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[11px] font-bold text-[#8696AE] block uppercase">
+                            الإصلاح:
+                          </span>
+                          <p className="text-[#C3CEDF] leading-relaxed">
+                            {wo.repairNotes || (
+                              <span className="text-[#64748B] italic">ملاحظات الإصلاح غير متوفرة</span>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Technician */}
+                      <div className="pt-2 border-t border-[#1A253E] flex items-center justify-between text-xs text-[#8696AE]">
+                        <div>
+                          الفني: <strong className="text-white">{wo.assignedTo?.name || (
+                            <span className="text-[#64748B] italic">الفني غير متوفر</span>
+                          )}</strong>
+                        </div>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="mono text-xs font-bold text-rose-400 px-2 py-1 rounded bg-[#16213A]">
-                      {isEn ? `Priority ${wo.priorityScore}` : `أولوية ${wo.priorityScore}`}
-                    </span>
-                    <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${
-                      wo.status === 'completed' ? 'bg-emerald-500/15 text-emerald-400' :
-                      wo.status === 'in_progress' ? 'bg-amber-500/15 text-amber-400' : 'bg-blue-500/15 text-blue-400'
-                    }`}>
-                      {wo.status === 'completed' ? (isEn ? 'Completed' : 'مكتمل') : wo.status === 'in_progress' ? (isEn ? 'In Progress' : 'قيد التنفيذ') : (isEn ? 'Open' : 'مفتوح')}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="py-12 text-center text-[#8696AE] text-xs">
-              {isEn ? 'No previous work orders logged for this asset.' : 'لا توجد أوامر عمل سابقة مسجلة لهذا الأصل.'}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB 3: SPARE PARTS */}
-      {activeTab === 'parts' && (
-        <div className="rounded-2xl bg-[#0F1729] border border-[#1E2A44] p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[#1E2A44]">
-            <div>
-              <h3 className="font-bold text-base text-white">
-                {isEn ? 'Compatible Spare Parts & Stock Levels' : 'قطع الغيار المتوافقة والمخزون'}
-              </h3>
-              <p className="text-xs text-[#8696AE] mt-0.5">
-                {isEn 
-                  ? `Certified manufacturer spare components for ${asset.nameEn || asset.name}` 
-                  : `قطع الغيار المعتمدة من الشركة المصنعة لمعدة ${asset.name}`}
-              </p>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className={`w-full ${isEn ? 'text-left' : 'text-right'} border-collapse text-xs sm:text-sm`}>
-              <thead>
-                <tr className="border-b border-[#1E2A44] text-[#8696AE] text-[11px] font-bold">
-                  <th className="py-3 px-3">{isEn ? 'Part Name' : 'اسم القطعة'}</th>
-                  <th className="py-3 px-3">{isEn ? 'Part #' : 'رقم القطعة (Part #)'}</th>
-                  <th className="py-3 px-3">{isEn ? 'In Stock' : 'المتوفر بالمخزن'}</th>
-                  <th className="py-3 px-3">{isEn ? 'Min. Required' : 'الحد الأدنى المطلوب'}</th>
-                  <th className="py-3 px-3">{isEn ? 'Unit Cost' : 'سعر الوحدة'}</th>
-                  <th className="py-3 px-3 text-center">{isEn ? 'Request' : 'طلب توريد'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#1A2440]/70">
-                {asset.parts.map((part) => (
-                  <tr key={part.id} className="hover:bg-[#121C33] transition-colors">
-                    <td className="py-3.5 px-3 font-semibold text-white">
-                      {isEn ? (part.nameEn || part.name) : part.name}
-                    </td>
-                    <td className="py-3.5 px-3 mono text-blue-400">{part.partNumber}</td>
-                    <td className="py-3.5 px-3">
-                      <span className={`mono font-bold ${
-                        part.inStock < part.minRequired ? 'text-rose-400' : 'text-emerald-400'
-                      }`}>
-                        {part.inStock} {isEn ? 'units' : 'قطع'}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-3 mono text-[#8696AE]">
-                      {part.minRequired} {isEn ? 'units' : 'قطع'}
-                    </td>
-                    <td className="py-3.5 px-3 mono text-white">${part.unitCost}</td>
-                    <td className="py-3.5 px-3 text-center">
-                      <button
-                        onClick={() => showToast(
-                          isEn ? 'Requisition Order Submitted' : 'تم إرسال طلب التوريد', 
-                          isEn ? `Requested requisition for ${part.nameEn || part.name}` : `تم طلب شراء ${part.name}`, 
-                          'success'
-                        )}
-                        className="px-3 py-1.5 rounded-lg bg-[#16213A] hover:bg-blue-600 hover:text-white text-blue-400 text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        {isEn ? 'Request Stock' : 'طلب من المستودع'}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* QR Code Modal */}
-      {isQrModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#03060E]/80 backdrop-blur-md">
-          <div className="w-full max-w-sm bg-[#0F1729] border border-[#26324A] rounded-2xl p-6 shadow-2xl text-center space-y-4 animate-slide-up">
-            <div className="flex justify-between items-center pb-2 border-b border-[#1E2A44]">
-              <span className="font-bold text-white text-sm">
-                {isEn ? 'Field QR Asset Tag' : 'كود QR لملصق المعدة الميداني'}
-              </span>
-              <button onClick={() => setIsQrModalOpen(false)} className="text-[#8696AE] hover:text-white cursor-pointer">
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* QR Mockup Canvas */}
-            <div className="p-6 bg-white rounded-2xl inline-block shadow-inner">
-              <div className="w-44 h-44 bg-slate-900 rounded-xl p-3 flex flex-col items-center justify-between text-white font-mono text-[9px]">
-                <div className="text-[10px] font-bold text-blue-400">AssetFlow CMMS</div>
-                <div className="grid grid-cols-5 gap-1.5 p-2 bg-slate-800 rounded-lg">
-                  {Array.from({ length: 25 }).map((_, i) => (
-                    <span 
-                      key={i} 
-                      className={`w-4 h-4 rounded-xs ${
-                        (i % 2 === 0 || i % 5 === 0) ? 'bg-white' : 'bg-slate-700'
-                      }`} 
-                    />
                   ))}
                 </div>
-                <div className="text-white font-bold">{asset.code}</div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 4: PARTS */}
+          {activeTab === 'parts' && (
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#0F1729] border border-[#1E2A44] space-y-4">
+              <div className="pb-2 border-b border-[#1E2A44]">
+                <h3 className="font-bold text-base text-white">
+                  {isEn ? 'Spare Parts Inventory' : 'قطع الغيار المخصصة'}
+                </h3>
+              </div>
+
+              <div className="rounded-xl border border-[#1E2A44] overflow-hidden">
+                <table className={`w-full ${isEn ? 'text-left' : 'text-right'} border-collapse text-xs`}>
+                  <thead>
+                    <tr className="bg-[#0B1222] border-b border-[#1E2A44] text-[#8696AE]">
+                      <th className="py-3 px-4 font-bold">اسم القطعة</th>
+                      <th className="py-3 px-4 font-bold">رقم القطعة (P/N)</th>
+                      <th className="py-3 px-4 font-bold">المتوفر في المخزن</th>
+                      <th className="py-3 px-4 font-bold">الحد الأدنى</th>
+                      <th className="py-3 px-4 font-bold">تكلفة الوحدة</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1A253E]">
+                    {asset.parts.map((part) => (
+                      <tr key={part.id} className="hover:bg-[#121B30] transition-colors">
+                        <td className="py-3 px-4 font-semibold text-white">{part.name}</td>
+                        <td className="py-3 px-4 mono text-[#8696AE]">{part.partNumber}</td>
+                        <td className="py-3 px-4 mono font-bold text-white">{part.inStock}</td>
+                        <td className="py-3 px-4 mono text-[#8696AE]">{part.minRequired}</td>
+                        <td className="py-3 px-4 mono text-emerald-400 font-bold">${part.unitCost}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
-
-            <div>
-              <div className="font-bold text-white text-sm">{isEn ? (asset.nameEn || asset.name) : asset.name}</div>
-              <div className="text-xs text-[#8696AE] mono mt-0.5">
-                {asset.code} • {isEn ? (asset.siteNameEn || asset.siteName) : asset.siteName}
-              </div>
-            </div>
-
-            <div className="flex gap-2 pt-2">
-              <button
-                onClick={() => {
-                  window.print();
-                  showToast(isEn ? 'Sending tag to printer...' : 'جاري إرسال الملصق للطابعة', '', 'info');
-                }}
-                className="flex-1 h-10 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 text-white font-bold text-xs flex items-center justify-center gap-2 hover:brightness-110 cursor-pointer"
-              >
-                <Printer size={15} />
-                <span>{isEn ? 'Print Tag' : 'طباعة الملصق'}</span>
-              </button>
-              <button
-                onClick={() => setIsQrModalOpen(false)}
-                className="h-10 px-4 rounded-xl border border-[#26324A] bg-[#16213A] text-[#A3B1C6] text-xs font-semibold cursor-pointer"
-              >
-                {isEn ? 'Close' : 'إغلاق'}
-              </button>
-            </div>
-          </div>
-        </div>
+          )}
+        </>
       )}
+
     </div>
   );
 };

@@ -77,6 +77,17 @@ export interface WorkOrder {
     roleEn?: string;
     avatar: string;
   };
+  issueId?: string;
+  issueNumber?: number;
+  issueTitle?: string;
+  issueTitleEn?: string;
+  diagnosis?: string;
+  diagnosisEn?: string;
+  repairNotes?: string;
+  repairNotesEn?: string;
+  startedAt?: string;
+  completedAt?: string;
+  isUnassigned?: boolean;
   createdAt: string;
   slaDueHours: number;
   hoursRemaining: number;
@@ -267,5 +278,9 @@ export type AppPage =
   | 'issues-new'
   | 'my-issues'
   | 'tech-portal'
+  | 'tech-home'
+  | 'tech-assets'
+  | 'reporter-home'
   | 'profile'
+  | 'showcase'
   | 'access-error';

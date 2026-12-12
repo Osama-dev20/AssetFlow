@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مراجعة تجربة المستخدم — AssetFlow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#070B16;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c{background:#0F1729;border:1px solid #1E2A44;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.c h3{margin:0;font-weight:600;font-size:18px;color:#FFFFFF}
+.p{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.75}
+.p b{flex:none;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;margin-top:3px}
+.bad{color:#FCA5A5;background:rgba(248,113,113,.12)}
+.good{color:#6EE7B7;background:rgba(52,211,153,.12)}
+.p span{color:#C3CEDF}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.t1{color:#FCA5A5;background:rgba(248,113,113,.12)}.t2{color:#FCD34D;background:rgba(251,191,36,.12)}.t3{color:#93C5FD;background:rgba(59,130,246,.12)}
+.k{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;color:#34D399}
+</style>
+</helmet>
+<div dir="rtl" style="width: 1440px; height: 2200px; box-sizing: border-box; padding: 56px; background: #070B16; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7; display: flex; flex-direction: column; gap: 26px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div><div class="k">UX REVIEW · AssetFlow v1.0.4</div><h1 style="margin: 8px 0 0; font-weight: 700; font-size: 44px; color: #FFFFFF">ما الذي غيّرناه، <span class="grad">ولماذا.</span></h1></div>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.8; color: #A3B1C6">حافظنا على الهوية كما هي: الخلفية الكحلية الداكنة، تدرّج الشعار من الأزرق إلى الأخضر المائي، وخط IBM Plex Sans Arabic. التغيير في البنية والتسلسل الهرمي ووضوح الإجراء التالي.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<div class="c" style="gap: 4px"><span class="mono" style="font-size: 36px; font-weight: 600; color: #FCA5A5">7</span><span style="font-weight: 600">مشكلات عالية الأثر</span><span style="font-size: 13px; color: #A3B1C6">تمنع التحويل أو تضر بالثقة</span></div>
+<div class="c" style="gap: 4px"><span class="mono" style="font-size: 36px; font-weight: 600; color: #FCD34D">9</span><span style="font-weight: 600">مشكلات متوسطة</span><span style="font-size: 13px; color: #A3B1C6">تبطئ المستخدم أو تربكه</span></div>
+<div class="c" style="gap: 4px"><span class="mono" style="font-size: 36px; font-weight: 600; color: #93C5FD">6</span><span style="font-weight: 600">شاشات أعيد تصميمها</span><span style="font-size: 13px; color: #A3B1C6">كلها تفاعلية على اللوحة</span></div>
+<div class="c" style="gap: 4px"><span class="mono" style="font-size: 36px; font-weight: 600; color: #6EE7B7">0</span><span style="font-weight: 600">تغيير في الهوية</span><span style="font-size: 13px; color: #A3B1C6">نفس الألوان والخطوط والشعار</span></div>
+</div>
+
+<div class="k" style="margin-top: 6px">01 — الموقع التعريفي</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>بوابة المقدمة بأربع خطوات</h3>
+<div class="p"><b class="bad">قبل</b><span>شاشة نجوم وكلمة ASSETFLOW تطلب التمرير 4 مرات قبل رؤية أي محتوى أو زر دخول. أغلب الزوار يغادرون قبل الخطوة الثانية، ومحركات البحث لا ترى المحتوى.</span></div>
+<div class="p"><b class="good">بعد</b><span>صفحة واحدة تبدأ مباشرة بالعنوان والأزرار وصورة المنتج. الخطوات الأربع أصبحت قسم «كيف يعمل» تفاعليًا يختاره الزائر بنفسه، والنجوم بقيت خلفية خفيفة للهوية.</span></div></div>
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>الهيدر</h3>
+<div class="p"><b class="bad">قبل</b><span>شريط بيضاوي صغير مزدحم بـ 7 روابط متساوية، والزر الأساسي بنفس وزن الروابط، ولا يوجد «تسجيل الدخول» واضح.</span></div>
+<div class="p"><b class="good">بعد</b><span>هيدر ثابت بعرض الصفحة: الشعار، 5 روابط فقط مع قائمة «المنصة» المنسدلة، ثم «تسجيل الدخول» ثانوي و«ابدأ مجانًا» أساسي متدرج. فوقه شريط إعلان قابل للإغلاق.</span></div></div>
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>ادعاءات غير قابلة للإثبات</h3>
+<div class="p"><b class="bad">قبل</b><span>شعارات Pepsi وCaterpillar وMarriott، و«+4,000 تقييم»، وشارات «Leader Fall 2026»، و«ISO 55001 معتمد»، و«SLA 99.99%». في مشروع تخرج هذه تضر بالمصداقية أمام اللجنة وقد تُعد استخدامًا غير مصرح لعلامات تجارية.</span></div>
+<div class="p"><b class="good">بعد</b><span>شريط قيم صادقة (سجل موحد، أولوية حسب الأثر…) وقطاعات مستهدفة بدل شعارات العملاء.</span></div></div>
+<div class="c"><span class="tag t2">متوسط</span><h3>تبديل بين الفاتح والداكن</h3>
+<div class="p"><b class="bad">قبل</b><span>الصفحة تقفز بين أقسام بيضاء وكحلية، بينما التطبيق والدخول داكنان بالكامل، فيبدو الموقع منفصلًا عن المنتج.</span></div>
+<div class="p"><b class="good">بعد</b><span>داكن متسق مع طبقات خلفية متدرجة (#070B16 ← #0A1020 ← #0F1729) تعطي إيقاعًا دون كسر الهوية.</span></div></div>
+<div class="c"><span class="tag t2">متوسط</span><h3>أقسام جديدة</h3>
+<div class="p"><b class="good">أُضيف</b><span>قائمة «المنصة» المنسدلة، شريط القيم، «كيف يعمل» بأربع خطوات تفاعلية، تبويبات القطاعات، بطاقة تحليل AI مع زر إنشاء أمر عمل، البوابات الثلاث، الأسئلة الشائعة، ونموذج اشتراك في التذييل.</span></div></div>
+<div class="c"><span class="tag t3">تحسين</span><h3>التذييل</h3>
+<div class="p"><b class="good">بعد</b><span>أبقينا كلمة «assetflow» المنقّطة الكبيرة لأنها توقيع جميل، لكن بتدرّج ألوان الشعار، وأضفنا روابط الخصوصية والشروط والعودة للأعلى.</span></div></div>
+</div>
+
+<div class="k" style="margin-top: 6px">02 — الدخول وإنشاء الحساب</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>اختيار البوابة قبل الدخول</h3>
+<div class="p"><b class="bad">قبل</b><span>المستخدم يختار «مدير / فني / مُبلِّغ» قبل كتابة بريده. الدور معروف من الحساب أصلًا، والاختيار الخاطئ يسبب خطأ دخول مربكًا.</span></div>
+<div class="p"><b class="good">بعد</b><span>نموذج واحد يوجّه كل مستخدم لبوابته تلقائيًا، مع رسالة «سيتم توجيهك إلى…». أزرار الحسابات التجريبية بقيت كاختصار للعرض أمام اللجنة.</span></div></div>
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>تسلسل الأزرار معكوس</h3>
+<div class="p"><b class="bad">قبل</b><span>زر Google أبيض لامع، وزر الدخول الأساسي باهت بإطار فقط، فتسحب العين للخيار الثانوي. أيقونة إظهار كلمة المرور تتداخل مع النقاط.</span></div>
+<div class="p"><b class="good">بعد</b><span>زر الدخول متدرج وواضح، وGoogle ثانوي تحته. أيقونة العين في مساحتها الخاصة بلمس 44px، ووُضع «تذكّرني» و«نسيت كلمة المرور».</span></div></div>
+<div class="c"><span class="tag t2">متوسط</span><h3>إنشاء الحساب</h3>
+<div class="p"><b class="bad">قبل</b><span>بطاقة بيضاء على خلفية داكنة، 7 حقول دفعة واحدة، ولا مؤشر قوة لكلمة المرور، ولا ما يحدث بعد التسجيل.</span></div>
+<div class="p"><b class="good">بعد</b><span>خطوتان (حسابك ← منشأتك) بنفس الثيم الداكن، مؤشر قوة حي، اختيار القطاع وحجم الفريق بأزرار بدل القوائم، وشاشة نجاح بأول 3 خطوات إعداد. الجانب الأيسر يشرح ما ستنجزه في أسبوع التجربة.</span></div></div>
+</div>
+
+<div class="k" style="margin-top: 6px">03 — داخل المنصة</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>إضافة أصل: من نافذة وسطية إلى درج من اليسار</h3>
+<div class="p"><b class="bad">قبل</b><span>نافذة طويلة تتطلب التمرير داخلها، وحقل «المواصفات» مكرر مرتين، وأزرار الحفظ تختفي أسفلها، والجدول خلفها مغطى بالكامل.</span></div>
+<div class="p"><b class="good">بعد</b><span>درج ينزلق من اليسار بعرض 560px يبقي القائمة الجانبية والسياق ظاهرين، بثلاث خطوات قصيرة وشريط أزرار ثابت. يتحقق من تكرار الكود فورًا مع «توليد تلقائي»، ويربط الخدمات داخل نفس التدفق، ويوفر «حفظ وإضافة آخر».</span></div></div>
+<div class="c"><span class="tag t1">أثر عالٍ</span><h3>لوحة القيادة لا تقول ماذا أفعل</h3>
+<div class="p"><b class="bad">قبل</b><span>ترحيب يأخذ ربع الشاشة، و4 بطاقات «وحدات» تكرر القائمة الجانبية، و«SLA 100%+» رقم غير مفهوم.</span></div>
+<div class="p"><b class="good">بعد</b><span>تنبيه الخدمة الحرجة المعرّضة أولًا، ومؤشرات لها معنى (5 من 6 تعمل)، وقائمة «يحتاج انتباهك» مرتبة حسب الأثر بأزرار إجراء، وصحة الخدمات، وقائمة إكمال الإعداد.</span></div></div>
+<div class="c"><span class="tag t2">متوسط</span><h3>جدول الأصول</h3>
+<div class="p"><b class="bad">قبل</b><span>الكود ينكسر على سطرين (AST- / PUMP-101)، و«1 خدمات» خطأ لغوي، وزرا «عرض» و«تعديل» في كل صف يزحمان الجدول.</span></div>
+<div class="p"><b class="good">بعد</b><span>الكود في شارة بسطر واحد، وصياغة صحيحة، والصف كله قابل للنقر مع قائمة «⋯»، وتبويبات حالة بأعداد، وتحديد متعدد، وتبويب «غير مرتبط بخدمة».</span></div></div>
+<div class="c"><span class="tag t2">متوسط</span><h3>أرقام غير متسقة</h3>
+<div class="p"><b class="bad">قبل</b><span>القائمة الجانبية تعرض 4,120 أصلًا بينما الصفحة تقول «6 أصول مسجلة»، و«99.8%» على الخدمات بلا معنى.</span></div>
+<div class="p"><b class="good">بعد</b><span>العدّاد الجانبي هو نفس رقم الصفحة، وشارة الخدمات تظهر فقط عند وجود خدمة معرّضة.</span></div></div>
+<div class="c"><span class="tag t2">متوسط</span><h3>شريط علوي مكرر</h3>
+<div class="p"><b class="bad">قبل</b><span>اسم المستخدم في الأعلى وفي أسفل القائمة، ومبدّل «مدير المنظمة» في الشريط يربك المستخدم الحقيقي.</span></div>
+<div class="p"><b class="good">بعد</b><span>بحث شامل (Ctrl K)، والإشعارات، واللغة، والمستخدم مرة واحدة. مبدّل المنشأة انتقل لرأس القائمة الجانبية.</span></div></div>
+<div class="c"><span class="tag t3">تحسين</span><h3>إتاحة وتجاوب</h3>
+<div class="p"><b class="good">بعد</b><span>أهداف لمس 44px، وتباين نص 4.5:1 على الخلفيات الداكنة، والحالة بشكل المؤشر مع النص لا باللون وحده. القائمة الجانبية تنتقل للأعلى على الجوال.</span></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

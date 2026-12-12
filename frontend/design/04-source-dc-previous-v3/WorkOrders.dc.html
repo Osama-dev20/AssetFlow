@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أوامر العمل — AssetFlow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0A1020;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#60A5FA}a:hover{color:#93C5FD}
+.mono{font-family:'IBM Plex Mono',monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:#A3B1C6;font-size:15px}
+.nv:hover{background:#121C33;color:#FFFFFF}
+.nv.on{background:linear-gradient(90deg,rgba(37,99,235,.28),rgba(20,184,166,.14));color:#FFFFFF;font-weight:600;box-shadow:inset -3px 0 0 #34D399}
+.nv svg{flex:none}
+.cnt{margin-inline-start:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:1px 8px;border-radius:999px;background:#16213A;color:#C3CEDF}
+.gh{font-size:12px;color:#8696AE;padding:14px 12px 6px}
+.card{background:#0F1729;border:1px solid #1E2A44;border-radius:20px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ok{color:#6EE7B7;background:rgba(52,211,153,.12)}.ok i{width:7px;height:7px;border-radius:50%;background:#34D399}
+.mt{color:#FCD34D;background:rgba(251,191,36,.12)}.mt i{width:7px;height:7px;border-radius:2px;background:#FBBF24}
+.out{color:#FCA5A5;background:rgba(248,113,113,.12)}.out i{width:9px;height:2.5px;border-radius:2px;background:#F87171}
+.inf{color:#93C5FD;background:rgba(96,165,250,.12)}.inf i{width:7px;height:7px;border-radius:50%;background:#60A5FA}
+.mut{color:#C3CEDF;background:#16213A}.mut i{width:7px;height:7px;border-radius:50%;background:#8696AE}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid #22304D;background:#0F1729;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;border:none;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bp{background:linear-gradient(135deg,#2563EB,#1990EE 55%,#14B8A6);color:#FFFFFF}.bp:hover{color:#FFFFFF}
+.bs{background:#0F1729;color:#E6EDF7;border:1px solid #26324A}.bs:hover{color:#FFFFFF}
+.bg{background:transparent;color:#93C5FD;border:none;padding:0 10px}
+.in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;height:48px;border-radius:12px;padding:0 14px;background:#0B1222;color:#FFFFFF;border:1px solid #26324A;outline:none}
+.in:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+textarea.in{height:auto;padding:12px 14px;resize:vertical;line-height:1.7}
+.lbl{font-size:14px;font-weight:500;color:#C3CEDF}
+.f{display:flex;flex-direction:column;gap:8px}
+.th{padding:12px 14px;font-weight:500;font-size:13px;color:#8696AE;text-align:right;white-space:nowrap}
+.td{padding:14px;border-top:1px solid #1A2440;font-size:14px;vertical-align:middle}
+.h2{margin:0;font-weight:600;font-size:18px;color:#FFFFFF}
+.sub{font-size:13px;color:#8696AE}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-top:1px solid #1A2440}.kv span:first-child{color:#8696AE}
+.seg{display:flex;gap:4px;background:#0B1222;border:1px solid #1E2A44;border-radius:12px;padding:3px}
+.scrim{position:absolute;inset:0;width:100%;height:100%;border:none;background:rgba(3,6,14,.62);backdrop-filter:blur(2px);cursor:pointer}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:min(560px,100%);background:#0D1526;border-right:1px solid #26324A;box-shadow:40px 0 80px -20px rgba(0,0,0,.7);display:flex;flex-direction:column}
+.dh{padding:22px 24px 18px;border-bottom:1px solid #1A2440;display:flex;gap:14px;align-items:flex-start}
+.db{flex:1;overflow:auto;padding:22px 24px;display:flex;flex-direction:column;gap:18px}
+.df{padding:16px 24px;border-top:1px solid #1A2440;background:#0B1222;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.x{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid #26324A;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-inline-start:auto}
+.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%);z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);box-sizing:border-box;padding:10px 10px 10px 16px;border-radius:14px;background:#0F2A24;border:1px solid rgba(52,211,153,.4);box-shadow:0 20px 50px -12px rgba(0,0,0,.7);color:#E6EDF7;font-size:14px}
+.bar{height:8px;border-radius:6px;background:#16213A;overflow:hidden}
+</style>
+</helmet>
+<div dir="rtl" style="min-height: 1100px; position: relative; display: flex; flex-wrap: wrap; background: #0A1020; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7">
+
+<!-- SIDEBAR -->
+<aside style="flex: 1 1 260px; max-width: 100%; background: #0B1222; border-left: 1px solid #1A2440; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 4px 8px 14px"><img src="/_blob/2ccf2186e5d59f3b5c70456491a3d96d" alt="" style="width: 34px"><span dir="ltr" style="font-weight: 700; font-size: 21px; color: #FFFFFF">Asset<span class="grad">Flow</span></span></a>
+<button type="button" style="font: inherit; display: flex; align-items: center; gap: 10px; text-align: right; background: #0F1729; border: 1px solid #1E2A44; border-radius: 14px; padding: 10px 12px; color: #E6EDF7; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">م</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: #8696AE">المنشأة</span><span style="display: block; font-size: 14px; font-weight: 600">مياه نابلس</span></span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5-5 5 5M7 14l5 5 5-5" fill="none" stroke="#8696AE" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<nav aria-label="القائمة الرئيسية" style="display: flex; flex-direction: column; gap: 2px">
+<div class="gh">الرئيسية</div>
+<a href="Dashboard.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></g></svg>لوحة القيادة</a>
+<div class="gh">العمليات</div>
+<a href="Assets.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3 7.5 12 12l9-4.5M12 12v9"></path></g></svg>سجل الأصول<span class="cnt">6</span></a>
+<a href="Sites.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6"></path></g></svg>المواقع والمنشآت<span class="cnt">4</span></a>
+<a href="Services.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>الخدمات الحرجة<span class="cnt" style="background: rgba(248,113,113,0.15); color: #FCA5A5">1 !</span></a>
+<a href="WorkOrders.dc.html" class="nv on" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"></path></svg>أوامر العمل<span class="cnt">3</span></a>
+<a href="Preventive.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></g></svg>الصيانة الوقائية</a>
+<div class="gh">الإدارة</div>
+<a href="Team.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"></path></g></svg>الفريق والصلاحيات</a>
+<a href="Reports.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>التحليلات والتقارير</a>
+<a href="Settings.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"></path></g></svg>الإعدادات</a>
+</nav>
+<div style="margin-top: auto; background: linear-gradient(160deg, rgba(37,99,235,0.18), rgba(20,184,166,0.08)); border: 1px solid #22304D; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><b style="font-weight: 600">اكتمال الإعداد</b><span class="mono" style="color: #6EE7B7">60%</span></div>
+<div style="height: 6px; border-radius: 6px; background: #16213A"><div style="height: 6px; border-radius: 6px; width: 60%; background: linear-gradient(90deg,#2563EB,#34D399)"></div></div>
+<span style="font-size: 12px; color: #A3B1C6">التالي: ربط الأصول بالخدمات الحرجة</span>
+</div>
+</aside>
+
+
+<!-- MAIN -->
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 28px; border-bottom: 1px solid #1A2440; background: rgba(11,18,34,0.8)"><nav aria-label="مسار التنقل" style="font-size: 14px; color: #8696AE; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><a href="Dashboard.dc.html" style="color: #8696AE; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px">لوحة القيادة</a> <span aria-hidden="true">/</span> <span style="color: #FFFFFF; font-weight: 500">أوامر العمل</span></nav><div style="display: flex; align-items: center; gap: 8px"><button type="button" class="ib" aria-label="الإشعارات — 3 جديدة"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9zM10 19a2 2 0 0 0 4 0" fill="none" stroke="#C3CEDF" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="position: absolute; top: 9px; left: 10px; width: 8px; height: 8px; border-radius: 50%; background: #F87171; box-shadow: 0 0 0 2px #0F1729"></span></button><button type="button" style="font: inherit; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 12px; border-radius: 12px; border: 1px solid #22304D; background: #0F1729; color: #E6EDF7; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">ط</span><span style="font-size: 14px; font-weight: 600">طارق</span></button></div></header>
+<main style="padding: 28px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px; width: 100%; box-sizing: border-box">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">أوامر العمل</h1><p style="margin: 4px 0 0; color: #A3B1C6">مرتبة تلقائيًا حسب أثرها على الخدمات الحرجة — افتح أي أمر لترى سبب أولويته.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<div class="seg" role="tablist" aria-label="طريقة العرض"><sc-for list="{{ views }}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ v.on }}" onClick="{{ v.pick }}" style="{{ v.style }}">{{ v.label }}</button></sc-for></div>
+<button type="button" onClick="{{ openNew }}" class="btn bp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>أمر عمل جديد</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; border-radius: 16px"><span style="font-size: 13px; color: #A3B1C6">{{ k.label }}</span><span class="mono" style="{{ k.style }}">{{ k.value }}</span></div></sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="tablist" aria-label="نوع الأمر">
+<sc-for list="{{ filters }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}<span class="mono" style="font-size: 12px; padding: 0 7px; border-radius: 999px; background: #1E2A44; color: #C3CEDF">{{ t.count }}</span></button></sc-for>
+</div>
+
+<sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-items: start">
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="4">
+<section style="background: #0B1222; border: 1px solid #1A2440; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 200px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 2px 4px"><span style="{{ c.dot }}"></span><h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">{{ c.label }}</h2><span class="mono" style="font-size: 12px; color: #8696AE; margin-inline-start: auto">{{ c.n }}</span></div>
+<sc-for list="{{ c.items }}" as="w" hint-placeholder-count="2">
+<button type="button" onClick="{{ w.open }}" style="{{ w.card }}">
+<span style="display: flex; align-items: center; gap: 10px; width: 100%"><span class="mono" style="{{ w.ring }}"><span style="width: 30px; height: 30px; border-radius: 50%; background: #0F1729; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #FFFFFF">{{ w.score }}</span></span><span style="flex: 1; min-width: 0; text-align: right"><span class="mono" style="display: block; font-size: 12px; color: #93C5FD">{{ w.id }}</span><span style="{{ w.lvlStyle }}">{{ w.lvl }}</span></span></span>
+<span style="display: block; font-weight: 600; font-size: 14px; color: #FFFFFF; text-align: right; line-height: 1.6">{{ w.title }}</span>
+<span style="display: block; font-size: 13px; color: #A3B1C6; text-align: right">{{ w.asset }}</span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; font-size: 12px"><span style="{{ w.techStyle }}">{{ w.techLabel }}</span><span style="{{ w.slaStyle }}">{{ w.sla }}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #8696AE; text-align: center; padding: 18px 8px; border: 1px dashed #22304D; border-radius: 12px">لا توجد أوامر هنا</div></sc-if>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow: hidden">
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; min-width: 860px">
+<thead><tr><th class="th">الأولوية</th><th class="th">الأمر</th><th class="th">الأصل</th><th class="th">الخدمة المتأثرة</th><th class="th">الحالة</th><th class="th">الفني</th><th class="th">الاستجابة</th></tr></thead>
+<tbody>
+<sc-for list="{{ list }}" as="w" hint-placeholder-count="5">
+<tr>
+<td class="td"><span class="mono" style="{{ w.ring }}"><span style="width: 30px; height: 30px; border-radius: 50%; background: #0F1729; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{ w.score }}</span></span></td>
+<td class="td"><button type="button" onClick="{{ w.open }}" style="font: inherit; background: none; border: none; padding: 0; cursor: pointer; text-align: right; color: #E6EDF7; min-height: 44px"><span class="mono" style="display: block; font-size: 12px; color: #93C5FD">{{ w.id }}</span><b style="font-weight: 600">{{ w.title }}</b></button></td>
+<td class="td" style="color: #C3CEDF">{{ w.asset }}</td>
+<td class="td"><span style="{{ w.svcStyle }}">{{ w.svc }}</span></td>
+<td class="td"><span class="{{ w.stCls }}"><i></i>{{ w.stLabel }}</span></td>
+<td class="td" style="color: #C3CEDF">{{ w.techLabel }}</td>
+<td class="td"><span style="{{ w.slaStyle }}">{{ w.sla }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+
+<!-- DETAIL DRAWER -->
+<sc-if value="{{ hasDetail }}" hint-placeholder-val="{{ true }}">
+<div style="position: fixed; inset: 0; z-index: 40">
+<button type="button" class="scrim" aria-label="إغلاق التفاصيل" onClick="{{ close }}"></button>
+<section role="dialog" aria-modal="true" aria-labelledby="wdh" class="drawer">
+<div class="dh">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="mono" style="font-size: 13px; color: #93C5FD">{{ d.id }}</span><span class="{{ d.typeCls }}"><i></i>{{ d.typeLabel }}</span><span class="{{ d.stCls }}"><i></i>{{ d.stLabel }}</span></div>
+<h2 id="wdh" style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF; line-height: 1.5">{{ d.title }}</h2>
+<a href="AssetDetail.dc.html" style="font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; align-self: flex-start">{{ d.asset }} · <span class="mono">{{ d.code }}</span></a>
+</div>
+<button type="button" class="x" onClick="{{ close }}" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#C3CEDF" stroke-width="2" stroke-linecap="round"></path></svg></button>
+</div>
+<div class="db">
+
+<section aria-labelledby="why" style="background: linear-gradient(160deg, rgba(37,99,235,0.14), rgba(20,184,166,0.05)); border: 1px solid #26324A; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span class="mono" style="{{ d.bigRing }}"><span style="width: 52px; height: 52px; border-radius: 50%; background: #0D1526; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: #FFFFFF">{{ d.score }}</span></span>
+<div><h3 id="why" style="margin: 0; font-size: 16px; font-weight: 600; color: #FFFFFF">لماذا هذه الأولوية؟</h3><span style="{{ d.lvlStyle }}">أولوية {{ d.lvl }} · استجابة خلال {{ d.slaTarget }}</span></div>
+</div>
+<sc-for list="{{ d.factors }}" as="fx" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{ fx.label }}</span><span class="mono" style="{{ fx.ptsStyle }}">{{ fx.pts }}</span></div>
+<div class="bar" style="height: 6px"><div style="{{ fx.bar }}"></div></div>
+<span style="font-size: 12px; color: #8696AE">{{ fx.note }}</span>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="tech" style="display: flex; flex-direction: column; gap: 10px">
+<h3 id="tech" style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">الفني</h3>
+<sc-if value="{{ d.hasTech }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #0B1222; border: 1px solid #26324A"><span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #FFFFFF">{{ d.techInitial }}</span><span style="flex: 1"><b style="display: block; font-weight: 600">{{ d.tech }}</b><span style="font-size: 13px; color: #8696AE">{{ d.techRole }}</span></span><button type="button" onClick="{{ unassign }}" class="btn bg" style="height: 40px; font-size: 14px">تغيير</button></div>
+</sc-if>
+<sc-if value="{{ d.noTech }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #A3B1C6">مقترحون حسب التخصص، الموقع، وعدد المهام الحالية:</div>
+<sc-for list="{{ d.recs }}" as="r" hint-placeholder-count="2">
+<div style="{{ r.row }}"><span class="mono" style="{{ r.matchStyle }}">{{ r.match }}%</span><span style="flex: 1; min-width: 0"><b style="display: block; font-weight: 600">{{ r.name }}</b><span style="font-size: 13px; color: #A3B1C6">{{ r.why }}</span></span><button type="button" onClick="{{ r.assign }}" class="{{ r.btnCls }}" style="height: 40px; font-size: 14px; padding: 0 14px">إسناد</button></div>
+</sc-for>
+</sc-if>
+</section>
+
+<section aria-labelledby="parts" style="display: flex; flex-direction: column; gap: 10px">
+<h3 id="parts" style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">قطع الغيار</h3>
+<sc-for list="{{ d.parts }}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; background: #0B1222; border: 1px solid #1E2A44">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><b style="font-weight: 600; font-size: 14px">{{ p.name }}</b><span class="{{ p.cls }}"><i></i>{{ p.stock }}</span></div>
+<span style="font-size: 13px; color: #A3B1C6">{{ p.rec }}</span>
+<sc-if value="{{ p.canReserve }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ p.reserve }}" class="btn bs" style="height: 40px; font-size: 14px; align-self: flex-start">{{ p.action }}</button></sc-if>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="log" style="display: flex; flex-direction: column; gap: 0">
+<h3 id="log" style="margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #FFFFFF">السجل</h3>
+<sc-for list="{{ d.log }}" as="l" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; font-size: 14px; padding: 8px 0"><span style="width: 10px; height: 10px; margin-top: 7px; flex: none; border-radius: 50%; background: #26324A; box-shadow: 0 0 0 3px #0D1526, 0 0 0 4px #26324A"></span><span style="flex: 1">{{ l.text }}</span><span style="color: #8696AE; font-size: 13px; white-space: nowrap">{{ l.t }}</span></div>
+</sc-for>
+</section>
+</div>
+<div class="df">
+<button type="button" onClick="{{ close }}" class="btn bs">إغلاق</button>
+<span style="flex: 1"></span>
+<sc-if value="{{ d.hasAction }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ advance }}" aria-disabled="{{ d.actionDisabled }}" style="{{ d.actionStyle }}">{{ d.action }}</button></sc-if>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- CREATE DRAWER -->
+<sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40">
+<button type="button" class="scrim" aria-label="إغلاق" onClick="{{ close }}"></button>
+<section role="dialog" aria-modal="true" aria-labelledby="nwh" class="drawer">
+<div class="dh"><div style="flex: 1"><h2 id="nwh" style="margin: 0; font-size: 20px; font-weight: 700; color: #FFFFFF">أمر عمل جديد</h2><span class="sub">تُحسب الأولوية تلقائيًا من الخدمات المرتبطة بالأصل.</span></div><button type="button" class="x" onClick="{{ close }}" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#C3CEDF" stroke-width="2" stroke-linecap="round"></path></svg></button></div>
+<div class="db">
+<div class="f"><label for="na" class="lbl">الأصل <span style="color: #F87171">*</span></label><select id="na" class="in" onChange="{{ setAsset }}"><sc-for list="{{ assetOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.label }}</option></sc-for></select></div>
+<fieldset style="border: none; margin: 0; padding: 0"><legend class="lbl" style="margin-bottom: 10px">نوع الأمر</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div></fieldset>
+<div class="f"><label for="nd" class="lbl">وصف المشكلة <span style="color: #F87171">*</span></label><textarea id="nd" class="in" rows="3" onInput="{{ setDesc }}" aria-describedby="ndh" placeholder="مثال: صوت اهتزاز مرتفع وتسرّب بسيط عند مانع التسرّب">{{ desc }}</textarea><span id="ndh" style="{{ descHintStyle }}">{{ descHint }}</span></div>
+<section aria-labelledby="pv" style="border: 1px solid #26324A; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #0B1222">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="{{ pv.ring }}"><span style="width: 40px; height: 40px; border-radius: 50%; background: #0B1222; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #FFFFFF">{{ pv.score }}</span></span><div><h3 id="pv" style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">معاينة الأولوية</h3><span style="{{ pv.lvlStyle }}">{{ pv.lvl }} · استجابة خلال {{ pv.sla }}</span></div></div>
+<sc-for list="{{ pv.factors }}" as="fx" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #C3CEDF"><span>{{ fx.label }}</span><span class="mono" style="{{ fx.ptsStyle }}">{{ fx.pts }}</span></div></sc-for>
+<sc-if value="{{ pv.unlinked }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #FCD34D">هذا الأصل غير مرتبط بأي خدمة، لذلك أولويته منخفضة. <a href="Services.dc.html">اربطه بخدمة</a></div></sc-if>
+</section>
+</div>
+<div class="df"><button type="button" onClick="{{ close }}" class="btn bs">إلغاء</button><span style="flex: 1"></span><button type="button" onClick="{{ create }}" aria-disabled="{{ createDisabled }}" style="{{ createStyle }}">إنشاء الأمر</button></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" aria-live="polite" class="toast"><span style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(52,211,153,0.18); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>{{ toast }}</span><button type="button" onClick="{{ dismissToast }}" aria-label="إغلاق التنبيه" style="font: inherit; width: 40px; height: 40px; flex: none; border-radius: 10px; border: none; background: transparent; color: #A3B1C6; cursor: pointer; font-size: 18px">×</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1100}, "detailOpen": {"editor": "boolean", "default": true}}'>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const T = { sm: ['سامر عودة', 'فني ميكانيك — مضخات'], lh: ['ليث حمدان', 'فني كهرباء — مولدات'], rk: ['رنا خليل', 'مهندسة أجهزة طبية'], ah: ['أحمد صوالحة', 'مشرف صيانة'] };
+    this.T = T;
+    const wos = [
+      { id: 'WO-1042', title: 'تسرّب عند مانع التسرّب الميكانيكي', type: 'fault', asset: 'مضخة مياه الطرد المركزي #2', code: 'AST-PUMP-102', svc: 'تزويد مياه التحلية', status: 'progress', tech: 'sm', late: true, sla: 'متأخر 40 دقيقة',
+        factors: [['خدمة حرجة: تزويد مياه التحلية', 40, 'تعتمد عليها محطة التحلية وأحياء المدينة الشرقية'], ['لا يوجد بديل جاهز', 25, 'المضخة #1 تعمل وحدها — أي توقف يوقف الخدمة'], ['تجاوز وقت الاستجابة', 12, 'الهدف 4 ساعات، مضى 4 ساعات و40 دقيقة'], ['أعطال متكررة لنفس الأصل', 9, 'العطل الثالث خلال 90 يومًا']],
+        parts: [{ name: 'طقم مانع تسرّب ميكانيكي 45mm', stock: 'متوفر 1', kind: 'ok', rec: 'القطعة الوحيدة في مخزن المحطة — احجزها لهذا الأمر لأنه الأعلى أولوية.', res: false }, { name: 'حلقات O-ring (طقم)', stock: 'متوفر 12', kind: 'ok', rec: 'كمية كافية.', res: true }],
+        log: [['أُنشئ من بلاغ هبة يعيش', '06:05'], ['حُسبت الأولوية 86 — حرجة', '06:05'], ['أُسند إلى سامر عودة', '06:12'], ['بدأ التنفيذ في الموقع', '07:30']] },
+      { id: 'WO-1043', title: 'صيانة 500 ساعة تشغيل', type: 'pm', asset: 'المولد الكهربائي التوربيني 1500kVA', code: 'AST-GEN-204', svc: 'الطاقة الاحتياطية', status: 'assigned', tech: 'lh', late: true, sla: 'متأخرة يومين',
+        factors: [['خدمة عالية: الطاقة الاحتياطية للمستشفى', 30, 'تشغّل غرف العمليات والعناية المركزة عند انقطاع الكهرباء'], ['يدعم خدمتين', 12, 'الطاقة الاحتياطية + الأكسجين الطبي'], ['متأخرة عن موعدها', 10, 'كانت مستحقة في 18 أكتوبر'], ['عمر الأصل', 6, '9 سنوات تشغيل']],
+        parts: [{ name: 'فلتر زيت المحرك', stock: 'متوفر 4', kind: 'ok', rec: 'كمية كافية لهذه الصيانة والصيانة التالية.', res: true }, { name: 'فلتر هواء', stock: 'غير متوفر', kind: 'none', rec: 'مطلوب أيضًا لصيانة 28 أكتوبر — اقتراح: اطلب 2 من المورّد الآن (التوريد 3 أيام).', res: false, order: true }],
+        log: [['أُنشئ تلقائيًا من خطة الصيانة الوقائية', '18 أكتوبر'], ['أُسند إلى ليث حمدان', '18 أكتوبر'], ['تأجيل: بانتظار نافذة توقف مع المستشفى', '19 أكتوبر']] },
+      { id: 'WO-1044', title: 'فحص الضغط ونقاء الأكسجين', type: 'insp', asset: 'ضاغط ومولد الأكسجين الطبي', code: 'AST-O2-302', svc: 'الأكسجين الطبي', status: 'new', tech: null, late: false, sla: 'خلال 3 أيام',
+        factors: [['خدمة حرجة: الأكسجين الطبي', 40, 'تعتمد عليها أجنحة المستشفى'], ['يوجد بديل', -12, 'منظومة أسطوانات احتياطية جاهزة لمدة 48 ساعة'], ['فحص دوري', 8, 'إلزامي أسبوعيًا حسب الجهة الرقابية'], ['عمر الأصل', 5, '4 سنوات تشغيل']],
+        parts: [{ name: 'لا يحتاج قطع غيار', stock: '—', kind: 'mut', rec: 'فحص فقط. إن ظهرت مشكلة سيقترح النظام القطع المناسبة.', res: true }],
+        log: [['أُنشئ من خطة الفحص الأسبوعي', 'اليوم 08:00']],
+        recs: [['rk', 98, 'تخصص أجهزة طبية · في المستشفى الآن · مهمة واحدة'], ['lh', 61, 'كهرباء · في المستشفى · 2 مهام'], ['sm', 22, 'مضخات · في محطة التحلية · مشغول بأمر حرج']] },
+      { id: 'WO-1039', title: 'تنظيف المكثّف وفحص غاز التبريد', type: 'pm', asset: 'وحدة التبريد الصناعي Chiller A', code: 'AST-CHILL-401', svc: '—', status: 'done', tech: 'sm', late: false, sla: 'أُغلق في الموعد',
+        factors: [['غير مرتبط بخدمة', 0, 'لم يدخل أثر الخدمة في الحساب'], ['صيانة دورية', 4, 'ربع سنوية'], ['عمر الأصل', 6, '7 سنوات']], parts: [{ name: 'منظّف ملفات', stock: 'استُهلك 1', kind: 'mut', rec: 'تم الخصم من المخزون.', res: true }],
+        log: [['أُنشئ من الخطة', '14 أكتوبر'], ['أُغلق — مدة العمل 3 ساعات', '15 أكتوبر']] },
+      { id: 'WO-1040', title: 'تشغيل تجريبي أسبوعي', type: 'insp', asset: 'محطة مضخات مكافحة الحريق UL/FM', code: 'AST-FIRE-501', svc: 'مكافحة الحريق', status: 'done', tech: 'ah', late: false, sla: 'أُغلق في الموعد',
+        factors: [['خدمة حرجة: مكافحة الحريق', 40, 'إلزامية للسلامة'], ['يوجد بديل', -8, 'مضخة ديزل احتياطية'], ['فحص دوري', 2, 'أسبوعي']], parts: [{ name: 'لا يحتاج قطع غيار', stock: '—', kind: 'mut', rec: '—', res: true }],
+        log: [['أُغلق — الضغط ضمن المعدل', '16 أكتوبر']] }
+    ];
+    this.state = { view: 'board', f: 0, open: (props.detailOpen ?? true) ? 'WO-1042' : null, wos, form: { asset: 0, type: 0, desc: '' }, tried: false, seq: 1045, toast: '' };
+  }
+  
+  toastVals() {
+    return { hasToast: !!this.state.toast, toast: this.state.toast || '', dismissToast: () => this.setState({ toast: '' }) };
+  }
+  flash(msg) { clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 4000); this.setState({ toast: msg }); }
+
+  renderVals() {
+    const s = this.state, T = this.T;
+    const LV = (n) => n >= 75 ? ['حرجة', '#F87171', '4 ساعات'] : n >= 50 ? ['عالية', '#FBBF24', '24 ساعة'] : n >= 30 ? ['متوسطة', '#60A5FA', '3 أيام'] : ['منخفضة', '#8696AE', '7 أيام'];
+    const ring = (n, size) => 'width: ' + size + 'px; height: ' + size + 'px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: conic-gradient(' + LV(n)[1] + ' 0 ' + Math.max(n, 0) + '%, #1E2A44 ' + Math.max(n, 0) + '%)';
+    const score = (w) => w.factors.reduce((a, f) => a + f[1], 0);
+    const ST = { new: ['جديد', 'st inf'], assigned: ['مُسنَد', 'st mut'], progress: ['قيد التنفيذ', 'st mt'], done: ['مكتمل', 'st ok'] };
+    const TY = { fault: ['عطل', 'st out'], pm: ['وقائي', 'st inf'], insp: ['فحص', 'st mut'] };
+    const FL = [['all', 'الكل'], ['fault', 'أعطال'], ['pm', 'وقائي'], ['insp', 'فحص']];
+    const vis = s.wos.filter((w) => FL[s.f][0] === 'all' || w.type === FL[s.f][0]).slice().sort((a, b) => score(b) - score(a));
+    const card = (w) => { const n = score(w), lv = LV(n); return {
+      id: w.id, title: w.title, asset: w.asset, score: n, lvl: lv[0],
+      lvlStyle: 'display: block; font-size: 12px; font-weight: 600; color: ' + lv[1],
+      ring: ring(n, 40), svc: w.svc, svcStyle: 'font-size: 13px; color: ' + (w.svc === '—' ? '#8696AE' : '#C3CEDF'),
+      stLabel: ST[w.status][0], stCls: ST[w.status][1],
+      techLabel: w.tech ? T[w.tech][0] : 'غير مُسنَد', techStyle: 'color: ' + (w.tech ? '#C3CEDF' : '#FCD34D'),
+      sla: w.sla, slaStyle: 'font-size: 12px; color: ' + (w.late ? '#FCA5A5' : '#8696AE'),
+      open: () => this.setState({ open: w.id }),
+      card: 'font: inherit; color: inherit; width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; border-radius: 14px; cursor: pointer; text-align: right; background: #0F1729; border: 1px solid ' + (s.open === w.id ? '#3B82F6' : (n >= 75 ? 'rgba(248,113,113,0.4)' : '#1E2A44'))
+    }; };
+    const CL = [['new', 'جديد', '#60A5FA'], ['assigned', 'مُسنَد', '#8696AE'], ['progress', 'قيد التنفيذ', '#FBBF24'], ['done', 'مكتمل', '#34D399']];
+    const cols = CL.map(([k, label, c]) => { const items = vis.filter((w) => w.status === k).map(card); return { label, n: items.length, items, empty: items.length === 0, dot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + c }; });
+    const open = s.wos.filter((w) => w.status !== 'done');
+    const kpis = [['مفتوحة', open.length, '#FFFFFF'], ['متأخرة', open.filter((w) => w.late).length, '#FCA5A5'], ['غير مُسنَدة', open.filter((w) => !w.tech).length, '#FCD34D'], ['أُغلقت هذا الأسبوع', s.wos.length - open.length, '#6EE7B7']]
+      .map(([label, value, c]) => ({ label, value, style: 'font-size: 26px; font-weight: 600; color: ' + c }));
+    const views = [['board', 'لوحة'], ['list', 'قائمة']].map(([k, label]) => ({ label, on: s.view === k, pick: () => this.setState({ view: k }),
+      style: 'font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 9px; border: none; cursor: pointer; ' + (s.view === k ? 'background: #1E2A44; color: #FFFFFF' : 'background: transparent; color: #A3B1C6') }));
+    const filters = FL.map(([k, label], i) => ({ label, on: s.f === i, count: s.wos.filter((w) => k === 'all' || w.type === k).length, pick: () => this.setState({ f: i }),
+      style: 'font: inherit; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer; ' + (s.f === i ? 'background: #16213A; color: #FFFFFF; border: 1px solid #3B82F6' : 'background: #0F1729; color: #A3B1C6; border: 1px solid #1E2A44') }));
+
+    const upd = (id, fn) => this.setState({ wos: s.wos.map((w) => w.id === id ? fn(w) : w) });
+    const now = 'الآن';
+    const cur = s.wos.find((w) => w.id === s.open);
+    let d = null;
+    if (cur) {
+      const n = score(cur), lv = LV(n), mx = Math.max(...cur.factors.map((f) => Math.abs(f[1])), 1);
+      const NEXT = { new: cur.tech ? 'إسناد' : null, assigned: 'بدء التنفيذ', progress: 'إغلاق الأمر', done: 'إعادة فتح' };
+      const action = cur.status === 'new' ? (cur.tech ? 'تأكيد الإسناد' : 'اختر فنيًا أولًا') : NEXT[cur.status];
+      const blocked = cur.status === 'new' && !cur.tech;
+      d = {
+        id: cur.id, title: cur.title, asset: cur.asset, code: cur.code, score: n, lvl: lv[0], slaTarget: lv[2],
+        lvlStyle: 'font-size: 13px; font-weight: 600; color: ' + lv[1], bigRing: ring(n, 64),
+        typeLabel: TY[cur.type][0], typeCls: TY[cur.type][1], stLabel: ST[cur.status][0], stCls: ST[cur.status][1],
+        factors: cur.factors.map(([label, pts, note]) => ({ label, note, pts: (pts > 0 ? '+' : '') + pts,
+          ptsStyle: 'font-size: 13px; font-weight: 600; color: ' + (pts < 0 ? '#6EE7B7' : '#FFFFFF'),
+          bar: 'height: 6px; border-radius: 6px; width: ' + Math.round(Math.abs(pts) / mx * 100) + '%; background: ' + (pts < 0 ? '#34D399' : 'linear-gradient(90deg,#2563EB,#14B8A6)') })),
+        hasTech: !!cur.tech, noTech: !cur.tech,
+        tech: cur.tech ? T[cur.tech][0] : '', techRole: cur.tech ? T[cur.tech][1] : '', techInitial: cur.tech ? T[cur.tech][0][0] : '',
+        recs: (cur.recs || [['rk', 90, 'تخصص مناسب · قريب من الموقع'], ['sm', 70, 'متاح'], ['lh', 55, 'متاح']]).map(([k, match, why], i) => ({ name: T[k][0], match, why,
+          matchStyle: 'width: 48px; height: 48px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; ' + (i === 0 ? 'background: rgba(52,211,153,0.15); color: #6EE7B7' : 'background: #16213A; color: #C3CEDF'),
+          row: 'display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; ' + (i === 0 ? 'background: rgba(52,211,153,0.06); border: 1px solid rgba(52,211,153,0.35)' : 'background: #0B1222; border: 1px solid #1E2A44'),
+          btnCls: i === 0 ? 'btn bp' : 'btn bs',
+          assign: () => { upd(cur.id, (w) => ({ ...w, tech: k, status: 'assigned', log: [...w.log, ['أُسند إلى ' + T[k][0], now]] })); this.flash('أُسند ' + cur.id + ' إلى ' + T[k][0] + ' — سيصله إشعار الآن.'); } })),
+        parts: cur.parts.map((p, i) => ({ name: p.name, stock: p.res && p.kind === 'ok' && p.reserved ? 'محجوز لهذا الأمر' : p.stock, rec: p.rec,
+          cls: 'st ' + ({ ok: 'ok', none: 'out', mut: 'mut', low: 'mt' })[p.kind],
+          canReserve: !p.res, action: p.order ? 'إنشاء طلب شراء (2)' : 'احجز القطعة',
+          reserve: () => { upd(cur.id, (w) => ({ ...w, parts: w.parts.map((q, j) => j === i ? { ...q, res: true, reserved: true, stock: q.order ? 'طلب شراء مُرسل' : 'محجوز لهذا الأمر', kind: q.order ? 'low' : 'ok', rec: q.order ? 'التوريد المتوقع خلال 3 أيام.' : q.rec } : q), log: [...w.log, [(p.order ? 'طلب شراء: ' : 'حُجزت: ') + p.name, now]] })); this.flash(p.order ? 'أُرسل طلب الشراء إلى المشتريات.' : 'حُجزت القطعة لهذا الأمر.'); } })),
+        log: cur.log.map(([text, t]) => ({ text, t })),
+        hasAction: true, action, actionDisabled: blocked ? 'true' : 'false',
+        actionStyle: 'font: inherit; height: 44px; padding: 0 22px; border-radius: 12px; border: none; font-weight: 600; font-size: 15px; ' + (blocked ? 'background: #1E2A44; color: #A3B1C6; cursor: not-allowed' : 'background: linear-gradient(135deg,#2563EB,#1990EE 55%,#14B8A6); color: #FFFFFF; cursor: pointer')
+      };
+    }
+    const advance = () => { if (!cur || (cur.status === 'new' && !cur.tech)) return;
+      const nx = { new: 'assigned', assigned: 'progress', progress: 'done', done: 'progress' }[cur.status];
+      const msg = { assigned: 'تم تأكيد الإسناد', progress: cur.status === 'done' ? 'أُعيد فتح الأمر' : 'بدأ التنفيذ', done: 'أُغلق الأمر' }[nx];
+      upd(cur.id, (w) => ({ ...w, status: nx, late: nx === 'done' ? false : w.late, sla: nx === 'done' ? 'أُغلق الآن' : w.sla, log: [...w.log, [msg, now]] }));
+      this.flash(cur.id + ': ' + msg + '.'); };
+
+    // create form
+    const A = [['مضخة الطرد المركزي متعددة المراحل #1', 'AST-PUMP-101', 'تزويد مياه التحلية', 40, ['لا يوجد بديل جاهز', 25, 'المضخة #2 تحت الصيانة']],
+      ['المولد الكهربائي التوربيني 1500kVA', 'AST-GEN-204', 'الطاقة الاحتياطية', 30, ['يدعم خدمتين', 12, '']],
+      ['ضاغط ومولد الأكسجين الطبي', 'AST-O2-302', 'الأكسجين الطبي', 40, ['يوجد بديل', -12, 'أسطوانات احتياطية']],
+      ['مضخة مياه الطرد المركزي #2 الاحتياطية', 'AST-PUMP-102', 'تزويد مياه التحلية', 40, ['يوجد بديل', -10, 'المضخة #1 تعمل']],
+      ['وحدة التبريد الصناعي المركزي Chiller A', 'AST-CHILL-401', null, 0, null],
+      ['محطة مضخات مكافحة الحريق UL/FM', 'AST-FIRE-501', 'مكافحة الحريق', 40, ['يوجد بديل', -8, 'مضخة ديزل احتياطية']]];
+    const TYP = [['fault', 'عطل', 12], ['pm', 'وقائي', 4], ['insp', 'فحص', 2]];
+    const fm = s.form, a = A[fm.asset], ty = TYP[fm.type];
+    const pf = [];
+    if (a[2]) pf.push(['خدمة ' + (a[3] >= 40 ? 'حرجة' : 'عالية') + ': ' + a[2], a[3]]); else pf.push(['غير مرتبط بخدمة', 0]);
+    if (a[4]) pf.push([a[4][0], a[4][1]]);
+    pf.push(['نوع الأمر: ' + ty[1], ty[2]]);
+    const pn = pf.reduce((x, f) => x + f[1], 0), plv = LV(pn);
+    const descOk = fm.desc.trim().length >= 5;
+    const pv = { score: pn, lvl: 'أولوية ' + plv[0], sla: plv[2], ring: ring(pn, 50), lvlStyle: 'font-size: 13px; font-weight: 600; color: ' + plv[1], unlinked: !a[2],
+      factors: pf.map(([label, pts]) => ({ label, pts: (pts > 0 ? '+' : '') + pts, ptsStyle: 'font-weight: 600; color: ' + (pts < 0 ? '#6EE7B7' : '#FFFFFF') })) };
+    const setForm = (p) => this.setState({ form: { ...fm, ...p } });
+    const create = () => { if (!descOk) return this.setState({ tried: true });
+      const id = 'WO-' + s.seq;
+      const w = { id, title: fm.desc.trim().slice(0, 60), type: ty[0], asset: a[0], code: a[1], svc: a[2] || '—', status: 'new', tech: null, late: false, sla: 'خلال ' + plv[2],
+        factors: pf.map(([l, p]) => [l, p, '']), parts: [{ name: 'سيحدّدها الفني بعد المعاينة', stock: '—', kind: 'mut', rec: 'يقترح النظام القطع المتوافقة مع هذا الأصل عند الحاجة.', res: true }], log: [['أُنشئ بواسطة طارق النابلسي', now], ['حُسبت الأولوية ' + pn + ' — ' + plv[0], now]] };
+      this.setState({ wos: [w, ...s.wos], seq: s.seq + 1, open: id, form: { asset: 0, type: 0, desc: '' }, tried: false, f: 0 });
+      this.flash('أُنشئ ' + id + ' بأولوية ' + plv[0] + ' — اختر فنيًا من المقترحين.'); };
+
+    return {
+      ...this.toastVals(),
+      views, isBoard: s.view === 'board', isList: s.view === 'list', filters, kpis, cols, list: vis.map(card),
+      hasDetail: !!d, d: d || {}, close: () => this.setState({ open: null }), advance,
+      unassign: () => cur && upd(cur.id, (w) => ({ ...w, tech: null, status: w.status === 'assigned' ? 'new' : w.status })),
+      isNew: s.open === 'new', openNew: () => this.setState({ open: 'new', tried: false }),
+      assetOpts: A.map((x, i) => ({ v: String(i), label: x[0] + ' · ' + x[1], on: fm.asset === i })),
+      typeOpts: TYP.map((x, i) => ({ label: x[1], on: fm.type === i, pick: () => setForm({ type: i }),
+        style: 'font: inherit; min-height: 46px; border-radius: 12px; cursor: pointer; font-size: 14px; ' + (fm.type === i ? 'background: rgba(37,99,235,0.15); color: #FFFFFF; border: 1.5px solid #3B82F6' : 'background: #0B1222; color: #C3CEDF; border: 1px solid #26324A') })),
+      setAsset: (e) => setForm({ asset: Number(e.target.value) }), setDesc: (e) => setForm({ desc: e.target.value }), desc: fm.desc,
+      descHint: s.tried && !descOk ? 'اكتب وصفًا قصيرًا للمشكلة (5 أحرف على الأقل).' : 'وصف واضح يساعد الفني على تجهيز الأدوات قبل الوصول.',
+      descHintStyle: 'font-size: 13px; color: ' + (s.tried && !descOk ? '#FCA5A5' : '#8696AE'),
+      pv, create, createDisabled: descOk ? 'false' : 'true',
+      createStyle: 'font: inherit; height: 44px; padding: 0 22px; border-radius: 12px; border: none; font-weight: 600; font-size: 15px; ' + (descOk ? 'background: linear-gradient(135deg,#2563EB,#1990EE 55%,#14B8A6); color: #FFFFFF; cursor: pointer' : 'background: #1E2A44; color: #A3B1C6; cursor: not-allowed')
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -33,6 +33,9 @@ export const IssuesPage: React.FC = () => {
   const [isAiScanning, setIsAiScanning] = useState(false);
   const [aiScanStep, setAiScanStep] = useState(0);
   const [manualSeverityChoice, setManualSeverityChoice] = useState<SeverityLevel | 'reset'>('reset');
+  const [isCreateWoModalOpen, setIsCreateWoModalOpen] = useState(false);
+  const [woModalError, setWoModalError] = useState<string | null>(null);
+  const [isCreatingWo, setIsCreatingWo] = useState(false);
 
   // Currently selected issue
   const activeIssue = useMemo(() => {
@@ -1052,11 +1055,11 @@ export const IssuesPage: React.FC = () => {
                 </p>
 
                 {activeIssue.status === 'work_order_created' ? (
-                  <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 size={18} className="text-emerald-400" />
+                      <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
                       <span className="text-xs font-bold text-emerald-200">
-                        {isEn ? `Converted to Work Order: ${activeIssue.workOrderId || 'WO-849'}` : `تم إنشاء أمر العمل بنجاح (#${activeIssue.workOrderId || 'WO-849'})`}
+                        {isEn ? `Converted to Work Order: ${activeIssue.workOrderId || ''}` : `تم إنشاء أمر العمل بنجاح (#${activeIssue.workOrderId || ''})`}
                       </span>
                     </div>
                     <button
@@ -1064,7 +1067,7 @@ export const IssuesPage: React.FC = () => {
                         setIsDetailDrawerOpen(false);
                         setCurrentPage('work-orders');
                       }}
-                      className="text-xs font-bold text-emerald-300 hover:text-white underline cursor-pointer"
+                      className="text-xs font-bold text-emerald-300 hover:text-white underline cursor-pointer shrink-0"
                     >
                       {isEn ? 'View in Work Orders →' : 'عرض في أوامر العمل ←'}
                     </button>
@@ -1072,17 +1075,117 @@ export const IssuesPage: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => {
-                      createWorkOrderFromIssue(activeIssue.id);
+                      soundManager.playButtonClick();
+                      setWoModalError(null);
+                      setIsCreateWoModalOpen(true);
                     }}
                     className="w-full h-11 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-teal-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Wrench size={16} />
-                    <span>{isEn ? 'Create Work Order Now' : 'إنشاء أمر عمل وإسناد للميدان'}</span>
+                    <span>{isEn ? 'Create Work Order' : 'إنشاء أمر عمل'}</span>
                   </button>
                 )}
               </div>
 
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* SPRINT 4.1 CONFIRMATION MODAL (Artboard 2) */}
+      {isCreateWoModalOpen && activeIssue && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg bg-[#0F1729] border border-[#22304D] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95">
+            
+            {/* Modal Header */}
+            <div className="p-5 border-b border-[#1E2A44] flex items-center justify-between bg-[#0B1222]">
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                  <span>{isEn ? 'Create Work Order' : 'إنشاء أمر عمل'}</span>
+                  <span className="mono text-blue-400 font-bold">— من البلاغ #{activeIssue.number}</span>
+                </h3>
+                <div className="text-xs text-[#8696AE]">
+                  {isEn ? 'Short confirmation dialog — read-only fields' : 'نافذة تأكيد مختصرة — للقراءة فقط'}
+                </div>
+              </div>
+              <button
+                onClick={() => setIsCreateWoModalOpen(false)}
+                className="p-1.5 rounded-lg text-[#8696AE] hover:text-white hover:bg-[#16213A] cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Server error (409 duplicate / 403 forbidden / 422 validation) */}
+            {woModalError && (
+              <div className="m-5 mb-0 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between">
+                <span>{woModalError}</span>
+                <button
+                  onClick={() => {
+                    setIsCreateWoModalOpen(false);
+                    setCurrentPage('work-orders');
+                  }}
+                  className="font-bold underline text-white text-[11px]"
+                >
+                  فتح أمر العمل الموجود ←
+                </button>
+              </div>
+            )}
+
+            {/* Read-only details */}
+            <div className="p-5 space-y-4 text-xs">
+              <div className="space-y-1.5">
+                <span className="text-[#8696AE] font-bold block">{isEn ? 'Fault Report:' : 'البلاغ:'}</span>
+                <div className="p-3 rounded-xl bg-[#0B1222] border border-[#1E2A44] text-white font-medium leading-relaxed">
+                  {activeIssue.description}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="text-[#8696AE] font-bold block">{isEn ? 'Target Asset:' : 'الأصل:'}</span>
+                <div className="p-3 rounded-xl bg-[#0B1222] border border-[#1E2A44] text-white font-medium flex items-center justify-between">
+                  <span>{activeIssue.assetName}</span>
+                  <span className="mono text-blue-400 font-bold">{activeIssue.assetCode}</span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-[#A3B1C6] text-[11px] leading-relaxed">
+                {isEn 
+                  ? 'The work order will be created with "Open" status. Assigning a technician is a separate step from the work orders page.' 
+                  : 'سينشأ الأمر بحالة «مفتوح». تعيين الفني خطوة منفصلة من صفحة أمر العمل.'}
+              </div>
+
+            </div>
+
+            {/* Modal Footer */}
+            <div className="p-4 border-t border-[#1E2A44] bg-[#0B1222] flex items-center justify-end gap-3">
+              <button
+                onClick={() => setIsCreateWoModalOpen(false)}
+                className="px-4 py-2 rounded-xl border border-[#26324A] hover:bg-[#16213A] text-xs font-bold text-[#A3B1C6] hover:text-white cursor-pointer"
+              >
+                {isEn ? 'Cancel' : 'إلغاء'}
+              </button>
+              <button
+                disabled={isCreatingWo}
+                onClick={async () => {
+                  setIsCreatingWo(true);
+                  setWoModalError(null);
+                  try {
+                    // POST /api/work-orders { issue_id } — 409 when one already exists, 403 without permission.
+                    await createWorkOrderFromIssue(activeIssue.id);
+                    setIsCreateWoModalOpen(false);
+                  } catch (error) {
+                    setWoModalError(error instanceof Error ? error.message : String(error));
+                  } finally {
+                    setIsCreatingWo(false);
+                  }
+                }}
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 hover:brightness-110 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                {isCreatingWo ? (isEn ? 'Creating...' : 'جارٍ الإنشاء...') : (isEn ? 'Confirm & Create' : 'إنشاء أمر عمل')}
+              </button>
+            </div>
+
           </div>
         </div>
       )}

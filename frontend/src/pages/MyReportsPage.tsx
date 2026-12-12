@@ -25,11 +25,8 @@ export const MyReportsPage: React.FC = () => {
   // Filter issues for current reporter (or all issues for demo inspection)
   const myIssues = useMemo(() => {
     return issues.filter((iss) => {
-      // If reporter role, show reporter's issues (or all if empty)
-      if (currentUser.role === 'reporter') {
-        const matchesReporter = iss.reportedBy === currentUser.name || iss.reportedBy === 'هبة يعيش';
-        if (!matchesReporter) return false;
-      }
+      // A reporter only ever sees their own reports.
+      if (currentUser.role === 'reporter' && iss.reportedBy !== currentUser.name) return false;
       if (statusFilter !== 'all' && iss.status !== statusFilter) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();

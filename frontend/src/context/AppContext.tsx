@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { apiRequest } from '../services/api';
+import { workOrderApi, mapWorkOrder, type ServerWorkOrder } from '../services/workOrders';
 import { allPages, unwrap, mapAsset, mapSite, mapService, mapMember, mapIssue, assetPayload, serverAssetStatus } from '../services/assetflow';
 import { 
   AppPage, Asset, WorkOrder, CriticalService, PreventivePlan, 
@@ -40,6 +41,15 @@ interface AppContextType {
   workOrders: WorkOrder[];
   addWorkOrder: (order: Partial<WorkOrder>) => void;
   updateWorkOrderStatus: (id: string, status: WorkOrderStatus) => void;
+  // Sprint 4 — every action below talks to Laravel and rejects with the server error
+  // (401/403/404/409/422) so the calling screen can show it inline.
+  refreshWorkOrders: () => Promise<void>;
+  assignTechnicianToWorkOrder: (workOrderId: string, technicianId: string) => Promise<void>;
+  startWorkOrderExecution: (workOrderId: string) => Promise<void>;
+  saveWorkOrderDocumentation: (workOrderId: string, diagnosis: string, repairNotes: string) => Promise<void>;
+  completeWorkOrder: (workOrderId: string, diagnosis?: string, repairNotes?: string) => Promise<void>;
+  workOrdersLoading: boolean;
+  workOrdersError: string | null;
   
   services: CriticalService[];
   updateServiceStatus: (id: string, status: 'stable' | 'at_risk' | 'down') => void;
@@ -98,7 +108,7 @@ interface AppContextType {
   createIssue: (data: { assetId: string; description: string; reporterName?: string }) => Promise<Issue>;
   analyzeIssueWithAi: (issueId: string) => Promise<void>;
   setManualSeverity: (issueId: string, severity: SeverityLevel | null) => void;
-  createWorkOrderFromIssue: (issueId: string) => WorkOrder;
+  createWorkOrderFromIssue: (issueId: string) => Promise<WorkOrder>;
   switchRole: (role: 'admin' | 'technician' | 'reporter') => void;
   activeAccessError: 401 | 403 | 404 | null;
   setActiveAccessError: (err: 401 | 403 | 404 | null) => void;
@@ -133,7 +143,7 @@ useEffect(() => {
     const logout = () => {
       setAuthenticated(false);
       sessionStorage.removeItem('assetflow_page');
-      setAssets([]); setSites([]); setServices([]); setIssues([]); setTeamMembers([]);
+      setAssets([]); setSites([]); setServices([]); setIssues([]); setTeamMembers([]); setServerWorkOrders([]);
       setCurrentPage('landing');
     };
     window.addEventListener('assetflow:logout', logout);
@@ -219,9 +229,12 @@ const restoreSession = async () => {
 
   const [assets, setAssets] = useState<Asset[]>([]);
 
-  const [workOrders, setWorkOrders] = useState<WorkOrder[]>([]);
+  // Raw server work orders; the UI model is derived below once issues/assets/team are known.
+  const [serverWorkOrders, setServerWorkOrders] = useState<ServerWorkOrder[]>([]);
+  const [workOrdersLoading, setWorkOrdersLoading] = useState(false);
+  const [workOrdersError, setWorkOrdersError] = useState<string | null>(null);
 
-  const [issues, setIssues] = useState<Issue[]>([]);
+  const [rawIssues, setIssues] = useState<Issue[]>([]);
 
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null);
   const [activeAccessError, setActiveAccessError] = useState<401 | 403 | 404 | null>(null);
@@ -233,6 +246,23 @@ const restoreSession = async () => {
   const [preventivePlans, setPreventivePlans] = useState<PreventivePlan[]>(initialPreventivePlans);
   const [sites, setSites] = useState<Site[]>([]);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+
+  // UI work-order model, derived from server orders + the data already loaded above.
+  const workOrders = useMemo<WorkOrder[]>(
+    () => serverWorkOrders.map(wo => mapWorkOrder(wo, { issues: rawIssues, assets, team: teamMembers })),
+    [serverWorkOrders, rawIssues, assets, teamMembers],
+  );
+
+  // An issue that already has a work order shows its code and the "work order created" state.
+  const issues = useMemo<Issue[]>(() => rawIssues.map(issue => {
+    const wo = serverWorkOrders.find(order => String(order.issue_id) === issue.id);
+    if (!wo) return issue;
+    return {
+      ...issue,
+      workOrderId: `WO-${wo.id}`,
+      status: issue.status === 'resolved' ? issue.status : 'work_order_created',
+    };
+  }), [rawIssues, serverWorkOrders]);
   const [priorityWeights, setPriorityWeights] = useState<PriorityWeights>(initialPriorityWeights);
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -267,6 +297,23 @@ const restoreSession = async () => {
     void load();
     return () => { cancelled = true; };
   }, [authenticated]);
+
+  // Managers see the organisation's work orders; technicians only the ones assigned to them.
+  const refreshWorkOrders = useCallback(async () => {
+    if (!authenticated || (currentUser.role !== 'admin' && currentUser.role !== 'technician')) return;
+    setWorkOrdersLoading(true);
+    setWorkOrdersError(null);
+    try {
+      const path = currentUser.role === 'admin' ? '/api/work-orders?per_page=50' : '/api/my-work-orders?per_page=50';
+      setServerWorkOrders((await allPages(path)) as ServerWorkOrder[]);
+    } catch (error) {
+      setWorkOrdersError(String(error));
+    } finally {
+      setWorkOrdersLoading(false);
+    }
+  }, [authenticated, currentUser.role]);
+
+  useEffect(() => { void refreshWorkOrders(); }, [refreshWorkOrders]);
 
   const [setupSteps, setSetupSteps] = useState([
     { id: 'step-1', title: 'إنشاء المنشأة واعتماد النطاق', completed: true },
@@ -441,15 +488,130 @@ const restoreSession = async () => {
       .catch(error => showToast('تعذر تحديث حالة الأصل', String(error), 'danger'));
   };
 
-  // Legacy dashboard actions cannot submit the Sprint 4 issue-based payload.
-  // Route users to the dedicated Work Orders page instead of creating mock data.
-  const addWorkOrder = (_orderData: Partial<WorkOrder>) => {
-    showToast('إنشاء أمر العمل', 'افتح صفحة أوامر العمل واختر بلاغًا موجودًا لإنشاء الأمر', 'info');
-    setCurrentPage('work-orders');
+  // ----- Work orders (Sprint 4) — all state changes go through Laravel -----
+  const woText = (ar: string, en: string) => (language === 'en' ? en : ar);
+
+  const failWorkOrderAction = (arTitle: string, enTitle: string, error: unknown) => {
+    showToast(woText(arTitle, enTitle), String(error instanceof Error ? error.message : error), 'danger');
   };
-  const updateWorkOrderStatus = (_id: string, _status: WorkOrderStatus) => {
-    showToast('تحديث أمر العمل', 'استخدم صفحة أوامر العمل لتحديث الحالة عبر API', 'info');
-    setCurrentPage('work-orders');
+
+  // Work orders are always created from an existing issue (POST /api/work-orders { issue_id }).
+  // Legacy callers that pass free-form data are routed to the issue-based flow.
+  const addWorkOrder = (orderData: Partial<WorkOrder>) => {
+    if (orderData.issueId) {
+      void createWorkOrderFromIssue(orderData.issueId).catch(() => undefined);
+      return;
+    }
+    showToast(
+      woText('إنشاء أمر العمل', 'Create work order'),
+      woText('أنشئ أمر العمل من بلاغ موجود', 'Work orders are created from an existing issue'),
+      'info',
+    );
+    setCurrentPage('issues');
+  };
+
+  const createWorkOrderFromIssue = async (issueId: string): Promise<WorkOrder> => {
+    try {
+      const { data } = await workOrderApi.create(issueId);
+      const detail = await workOrderApi.get(String(data.id)).then(r => r.data).catch(() => data);
+      setServerWorkOrders(prev => [detail, ...prev.filter(order => String(order.id) !== String(detail.id))]);
+      setIssues(prev => prev.map(issue => issue.id === issueId ? { ...issue, status: 'work_order_created' } : issue));
+      const created = mapWorkOrder(detail, { issues: rawIssues, assets, team: teamMembers });
+      addAuditLog('إنشاء أمر عمل', created.code, `من البلاغ #${issueId}`, 'work_order',
+        'Create Work Order', created.code, `From issue #${issueId}`);
+      soundManager.playSuccess();
+      triggerCelebration();
+      showToast(woText('تم إنشاء أمر العمل', 'Work order created'), created.code, 'success');
+      return created;
+    } catch (error) {
+      // 409 duplicate / 403 forbidden / 404 are surfaced by the caller as well.
+      failWorkOrderAction('تعذر إنشاء أمر العمل', 'Could not create work order', error);
+      throw error;
+    }
+  };
+
+  // Replace one order with the fresh server copy after a mutation.
+  const applyServerWorkOrder = (wo: ServerWorkOrder) =>
+    setServerWorkOrders(prev => prev.some(o => String(o.id) === String(wo.id))
+      ? prev.map(o => String(o.id) === String(wo.id) ? { ...o, ...wo } : o)
+      : [wo, ...prev]);
+
+  const resolveWorkOrderId = (idOrCode: string) =>
+    workOrders.find(wo => wo.id === idOrCode || wo.code === idOrCode)?.id ?? idOrCode;
+
+  const assignTechnicianToWorkOrder = async (workOrderId: string, technicianId: string) => {
+    const id = resolveWorkOrderId(workOrderId);
+    try {
+      const { data } = await workOrderApi.assign(id, technicianId);
+      applyServerWorkOrder(data);
+      const tech = teamMembers.find(m => m.id === technicianId);
+      addAuditLog('إسناد أمر عمل', `WO-${id}`, `إلى ${tech?.name ?? technicianId}`, 'work_order',
+        'Assign Work Order', `WO-${id}`, `To ${tech?.nameEn ?? tech?.name ?? technicianId}`);
+      soundManager.playSuccess();
+      showToast(woText('تم تعيين الفني بنجاح', 'Technician assigned successfully'),
+        woText(`تم إسناد أمر العمل إلى ${tech?.name ?? ''}`, `Assigned to ${tech?.nameEn ?? tech?.name ?? ''}`), 'success');
+    } catch (error) {
+      failWorkOrderAction('تعذر إسناد الفني', 'Could not assign technician', error);
+      throw error;
+    }
+  };
+
+  const startWorkOrderExecution = async (workOrderId: string) => {
+    const id = resolveWorkOrderId(workOrderId);
+    try {
+      const { data } = await workOrderApi.status(id, 'in_progress');
+      applyServerWorkOrder(data);
+      addAuditLog('بدء تنفيذ أمر عمل', `WO-${id}`, 'قيد التنفيذ', 'work_order', 'Start Work Order', `WO-${id}`, 'In progress');
+      soundManager.playButtonClick();
+      showToast(woText('تم بدء التنفيذ', 'Execution started'),
+        woText('تحولت حالة أمر العمل إلى قيد التنفيذ', 'Status changed to In Progress'), 'info');
+    } catch (error) {
+      failWorkOrderAction('تعذر بدء التنفيذ', 'Could not start work', error);
+      throw error;
+    }
+  };
+
+  const saveWorkOrderDocumentation = async (workOrderId: string, diagnosis: string, repairNotes: string) => {
+    const id = resolveWorkOrderId(workOrderId);
+    try {
+      const { data } = await workOrderApi.notes(id, { diagnosis, repair_notes: repairNotes });
+      applyServerWorkOrder(data);
+      soundManager.playSuccess();
+      showToast(woText('تم حفظ التوثيق', 'Documentation saved'),
+        woText('تم حفظ التشخيص وملاحظات الإصلاح بنجاح', 'Diagnosis and repair notes saved'), 'success');
+    } catch (error) {
+      failWorkOrderAction('تعذر حفظ التوثيق', 'Could not save documentation', error);
+      throw error;
+    }
+  };
+
+  // The server requires BOTH diagnosis and repair notes before it accepts "completed",
+  // so any text typed in the form is saved first, then the status is changed.
+  const completeWorkOrder = async (workOrderId: string, diagnosis?: string, repairNotes?: string) => {
+    const id = resolveWorkOrderId(workOrderId);
+    try {
+      if (diagnosis !== undefined || repairNotes !== undefined) {
+        const saved = await workOrderApi.notes(id, { diagnosis, repair_notes: repairNotes });
+        applyServerWorkOrder(saved.data);
+      }
+      const { data } = await workOrderApi.status(id, 'completed');
+      applyServerWorkOrder(data);
+      addAuditLog('إكمال أمر عمل', `WO-${id}`, 'مكتمل', 'work_order', 'Complete Work Order', `WO-${id}`, 'Completed');
+      soundManager.playSuccess();
+      triggerCelebration();
+      showToast(woText('تم إكمال أمر العمل بنجاح!', 'Work order completed!'),
+        woText('تم إغلاق الأمر وانتقاله إلى سجل صيانة الأصل', 'Order moved to asset maintenance history'), 'success');
+    } catch (error) {
+      failWorkOrderAction('تعذر إكمال أمر العمل', 'Could not complete work order', error);
+      throw error;
+    }
+  };
+
+  const updateWorkOrderStatus = (id: string, status: WorkOrderStatus) => {
+    if (status === 'in_progress') { void startWorkOrderExecution(id).catch(() => undefined); return; }
+    if (status === 'completed') { void completeWorkOrder(id).catch(() => undefined); return; }
+    showToast(woText('تغيير الحالة غير متاح', 'Status change unavailable'),
+      woText('الخادم يدعم: قيد التنفيذ ومكتمل فقط', 'The server only supports in-progress and completed'), 'info');
   };
 
   const updateServiceStatus = (_id: string, _status: 'stable' | 'at_risk' | 'down') => {
@@ -542,12 +704,6 @@ const restoreSession = async () => {
     })();
   };
 
-  const createWorkOrderFromIssue = (_issueId: string): WorkOrder => {
-    showToast('إنشاء أمر عمل', 'انتقل إلى صفحة أوامر العمل واختر البلاغ المطلوب', 'info');
-    setCurrentPage('work-orders');
-    throw new Error('Create work orders through the Work Orders page');
-  };
-
   // Changing the displayed role must never impersonate another authenticated user.
   const switchRole = (_role: 'admin' | 'technician' | 'reporter') => {
     showToast('التبديل بين الأدوار غير متاح', 'سجّل الدخول بالحساب المخصص للدور المطلوب', 'info');
@@ -584,6 +740,13 @@ const restoreSession = async () => {
         workOrders,
         addWorkOrder,
         updateWorkOrderStatus,
+        refreshWorkOrders,
+        assignTechnicianToWorkOrder,
+        startWorkOrderExecution,
+        saveWorkOrderDocumentation,
+        completeWorkOrder,
+        workOrdersLoading,
+        workOrdersError,
         services,
         updateServiceStatus,
         preventivePlans,

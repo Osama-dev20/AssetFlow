@@ -1,3 +1,5 @@
+> ⚠️ **قديم:** كُتب قبل ربط أوامر العمل بالـ Backend. المرجع الأحدث: `MERGE_NOTES.md` و`V5_FRONTEND_NOTES.md`.
+
 # AssetFlow frontend — Laravel integration status
 
 This package is an **integration work-in-progress**, NOT a fully completed production application. It is based on the backend ZIP supplied in this conversation.
