@@ -8,6 +8,7 @@ import {
   Eye, EyeOff, Globe, Zap, Shield, Wrench, AlertTriangle
 } from 'lucide-react';
 import { soundManager } from '../lib/soundEffects';
+import { roleHomePage } from '../lib/roles';
 import { OtpInput } from '../components/ui/otp-input';
 
 export const AuthPages: React.FC<{ initialMode?: 'login' | 'signup' }> = ({ initialMode = 'login' }) => {
@@ -108,11 +109,9 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
     };
 
     setCurrentUser(mappedUser);
-    setSelectedDemoRole(mappedRole);
+    setSelectedDemoRole(mappedRole as 'admin' | 'technician');
 
-    setCurrentPage(
-      mappedRole === 'technician' ? 'tech-portal' : 'dashboard'
-    );
+    setCurrentPage(roleHomePage(mappedRole));
 
     soundManager.playSuccess();
     triggerCelebration();

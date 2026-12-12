@@ -1,3 +1,5 @@
+> ⚠️ **قديم:** كُتب قبل ربط أوامر العمل بالـ Backend. المرجع الأحدث: `MERGE_NOTES.md` و`V5_FRONTEND_NOTES.md`.
+
 # AssetFlow integration handoff (2026-11-10)
 
 This is an improved **frontend-only** integration package, not a fully integrated production release.

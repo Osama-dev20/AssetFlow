@@ -1,0 +1,82 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إنشاء حساب — AssetFlow</title>
+
+<style>
+body{margin:0;background:#070B16;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#60A5FA}a:hover{color:#93C5FD}
+.mono{font-family:'IBM Plex Mono',monospace}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;height:50px;border-radius:12px;padding:0 16px;background:#0D1526;color:#FFFFFF;border:1px solid #26324A;outline:none}
+.in:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.lbl{font-size:14px;font-weight:500;color:#C3CEDF}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+</style>
+</head><body>
+
+<div dir="rtl" style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #070B16; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7">
+
+<!-- FORM -->
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; padding: 28px clamp(20px, 5vw, 72px)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="mark.png" alt="" style="width: 36px"><span dir="ltr" style="font-weight: 700; font-size: 22px; color: #FFFFFF">Asset<span class="grad">Flow</span></span></a>
+<span style="font-size: 14px; color: #A3B1C6">لديك حساب؟ <a href="Login.dc.html" style="font-weight: 600; text-decoration: none">سجّل الدخول</a></span>
+</div>
+
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0">
+<div style="width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 22px">
+
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<ol aria-label="مراحل التسجيل" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px">
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 4px; background: linear-gradient(90deg,#2563EB,#14B8A6)"></span><span style="font-size: 13px; color: #FFFFFF; font-weight: 500">1 · حسابك</span></li>
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 4px; background: #1E2A44"></span><span style="font-size: 13px; font-weight: 500; color: #8696AE">2 · منشأتك</span></li>
+</ol>
+</div>
+
+
+
+<form style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">جرّب AssetFlow مجانًا لمدة 7 أيام</h1><p style="margin: 6px 0 0; color: #A3B1C6">بدون بطاقة ائتمان. تستطيع الإلغاء في أي وقت.</p></div>
+
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div class="f"><label for="fn" class="lbl">الاسم الأول</label><input id="fn" class="in" value="طارق"></div>
+<div class="f"><label for="ln" class="lbl">اسم العائلة</label><input id="ln" class="in" value="النابلسي"></div>
+</div>
+<div class="f"><label for="em" class="lbl">بريد العمل الإلكتروني</label><input id="em" class="in" type="email" dir="ltr" value="tariq@nablus-water.ps" style="text-align: right"></div>
+<div class="f">
+<label for="pw" class="lbl">كلمة المرور</label>
+<input data-qa-h="0" id="pw" class="in" type="password" value="" placeholder="8 أحرف على الأقل" aria-describedby="pwh" aria-invalid="false">
+<div style="display: flex; gap: 4px" aria-hidden="true"><span style="flex: 1; height: 4px; border-radius: 4px; background: #1E2A44"></span><span style="flex: 1; height: 4px; border-radius: 4px; background: #1E2A44"></span><span style="flex: 1; height: 4px; border-radius: 4px; background: #1E2A44"></span><span style="flex: 1; height: 4px; border-radius: 4px; background: #1E2A44"></span></div>
+<span id="pwh" role="status" style="font-size: 13px; color: #8696AE">8 أحرف على الأقل، مع رقم ورمز.</span>
+</div>
+<button data-qa-h="1" type="button" aria-disabled="true" style="font: inherit; height: 54px; border-radius: 12px; border: none; font-weight: 600; font-size: 16px; cursor: not-allowed; color: #A3B1C6; background: #1E2A44">متابعة</button><div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #8696AE"><span style="flex: 1; height: 1px; background: #1E2A44"></span>أو<span style="flex: 1; height: 1px; background: #1E2A44"></span></div>
+<button type="button" style="font: inherit; display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; border-radius: 12px; border: 1px solid #26324A; background: #0D1526; color: #FFFFFF; font-weight: 500; font-size: 15px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4" /><path d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853" /><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05" /><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z" fill="#EA4335" /></svg>التسجيل بحساب Google</button><p style="margin: 0; font-size: 13px; color: #8696AE; text-align: center">بالمتابعة، أنت توافق على <a href="#">شروط الخدمة</a> و<a href="#">سياسة الخصوصية</a>.</p>
+</form>
+
+
+
+
+
+
+</div>
+</div>
+</div>
+
+<!-- SIDE -->
+<div style="flex: 1 1 440px; min-width: 0; position: relative; overflow: hidden; background: radial-gradient(90% 60% at 10% 0%, rgba(37,99,235,0.4), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(20,184,166,0.3), transparent 60%), #0A1020; border-right: 1px solid #1A2440; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="position: relative">
+<div style="font-weight: 700; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.4; color: #FFFFFF">ما الذي ستنجزه<br><span class="grad">في أسبوع التجربة؟</span></div>
+</div>
+<ol style="position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0">
+<li style="display: flex; gap: 16px; padding-bottom: 22px; position: relative"><span style="position: absolute; right: 17px; top: 38px; bottom: 0; width: 2px; background: #22304D"></span><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">1</span><span><b style="font-weight: 600; display: block">اليوم الأول</b><span style="font-size: 14px; color: #A3B1C6">المواقع والأصول الحرجة مسجّلة، ورموز QR جاهزة للطباعة.</span></span></li>
+<li style="display: flex; gap: 16px; padding-bottom: 22px; position: relative"><span style="position: absolute; right: 17px; top: 38px; bottom: 0; width: 2px; background: #22304D"></span><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #16213A; border: 1px solid #2A3E6A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">2-3</span><span><b style="font-weight: 600; display: block">الأيام 2–3</b><span style="font-size: 14px; color: #A3B1C6">الأصول مرتبطة بالخدمات الحيوية، والفريق مدعو.</span></span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #16213A; border: 1px solid #2A3E6A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">7</span><span><b style="font-weight: 600; display: block">نهاية الأسبوع</b><span style="font-size: 14px; color: #A3B1C6">أول بلاغات محللة، وأوامر عمل مرتبة حسب الأثر.</span></span></li>
+</ol>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" /></svg>بلا بطاقة ائتمان</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" /></svg>دعوة الفريق كاملًا</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" /></svg>تصدير بياناتك متى شئت</span>
+</div>
+</div>
+</div>
+</body></html>

@@ -2,12 +2,14 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { AlertOctagon, Lock, FileQuestion, ArrowRight, ArrowLeft, X } from 'lucide-react';
 import { soundManager } from '../lib/soundEffects';
+import { roleHomePage } from '../lib/roles';
 
 export const AccessErrorModal: React.FC = () => {
   const { 
     activeAccessError, 
     setActiveAccessError, 
     setCurrentPage, 
+    currentUser,
     language 
   } = useApp();
 
@@ -40,7 +42,7 @@ export const AccessErrorModal: React.FC = () => {
       cta: isEn ? 'Return to Home' : 'العودة إلى البداية',
       badgeColor: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
       icon: AlertOctagon,
-      action: () => setCurrentPage('dashboard')
+      action: () => setCurrentPage(roleHomePage(currentUser.role))
     },
     404: {
       code: '404',

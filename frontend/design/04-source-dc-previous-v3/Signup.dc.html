@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إنشاء حساب — AssetFlow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#070B16;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#60A5FA}a:hover{color:#93C5FD}
+.mono{font-family:'IBM Plex Mono',monospace}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;height:50px;border-radius:12px;padding:0 16px;background:#0D1526;color:#FFFFFF;border:1px solid #26324A;outline:none}
+.in:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.lbl{font-size:14px;font-weight:500;color:#C3CEDF}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+</style>
+</helmet>
+<div dir="rtl" style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #070B16; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7">
+
+<!-- FORM -->
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; padding: 28px clamp(20px, 5vw, 72px)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="/_blob/2ccf2186e5d59f3b5c70456491a3d96d" alt="" style="width: 36px"><span dir="ltr" style="font-weight: 700; font-size: 22px; color: #FFFFFF">Asset<span class="grad">Flow</span></span></a>
+<span style="font-size: 14px; color: #A3B1C6">لديك حساب؟ <a href="Login.dc.html" style="font-weight: 600; text-decoration: none">سجّل الدخول</a></span>
+</div>
+
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0">
+<div style="width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 22px">
+
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<ol aria-label="مراحل التسجيل" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px">
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 4px; background: linear-gradient(90deg,#2563EB,#14B8A6)"></span><span style="font-size: 13px; color: #FFFFFF; font-weight: 500">1 · حسابك</span></li>
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="{{ bar2 }}"></span><span style="{{ lbl2 }}">2 · منشأتك</span></li>
+</ol>
+</div>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">جرّب AssetFlow مجانًا لمدة 7 أيام</h1><p style="margin: 6px 0 0; color: #A3B1C6">بدون بطاقة ائتمان. تستطيع الإلغاء في أي وقت.</p></div>
+
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div class="f"><label for="fn" class="lbl">الاسم الأول</label><input id="fn" class="in" value="طارق"></div>
+<div class="f"><label for="ln" class="lbl">اسم العائلة</label><input id="ln" class="in" value="النابلسي"></div>
+</div>
+<div class="f"><label for="em" class="lbl">بريد العمل الإلكتروني</label><input id="em" class="in" type="email" dir="ltr" value="tariq@nablus-water.ps" style="text-align: right"></div>
+<div class="f">
+<label for="pw" class="lbl">كلمة المرور</label>
+<input id="pw" class="in" type="password" value="{{ pw }}" onInput="{{ setPw }}" placeholder="8 أحرف على الأقل" aria-describedby="pwh" aria-invalid="{{ pwInvalid }}" style="{{ pwStyle }}">
+<div style="display: flex; gap: 4px" aria-hidden="true"><sc-for list="{{ meter }}" as="m" hint-placeholder-count="4"><span style="{{ m }}"></span></sc-for></div>
+<span id="pwh" role="status" style="{{ pwHintStyle }}">{{ pwHint }}</span>
+</div>
+<button type="button" onClick="{{ next }}" aria-disabled="{{ cantNext }}" style="{{ nextStyle }}">متابعة</button><div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #8696AE"><span style="flex: 1; height: 1px; background: #1E2A44"></span>أو<span style="flex: 1; height: 1px; background: #1E2A44"></span></div>
+<button type="button" style="font: inherit; display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; border-radius: 12px; border: 1px solid #26324A; background: #0D1526; color: #FFFFFF; font-weight: 500; font-size: 15px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z" fill="#EA4335"></path></svg>التسجيل بحساب Google</button><p style="margin: 0; font-size: 13px; color: #8696AE; text-align: center">بالمتابعة، أنت توافق على <a href="#">شروط الخدمة</a> و<a href="#">سياسة الخصوصية</a>.</p>
+</form>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<form style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">أخبرنا عن منشأتك</h1><p style="margin: 6px 0 0; color: #A3B1C6">نجهّز لك القوالب والخدمات الحرجة المناسبة لقطاعك.</p></div>
+<div class="f"><label for="org" class="lbl">اسم المنشأة</label><input id="org" class="in" value="محطة تحلية مياه نابلس"></div>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="lbl" style="margin-bottom: 10px">القطاع</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ sectors }}" as="x" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}" style="{{ x.style }}">{{ x.label }}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="lbl" style="margin-bottom: 10px">عدد الفنيين</legend>
+<div role="radiogroup" style="display: flex; gap: 6px; background: #0D1526; border: 1px solid #26324A; border-radius: 12px; padding: 4px">
+<sc-for list="{{ sizes }}" as="z" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ z.on }}" onClick="{{ z.pick }}" style="{{ z.style }}">{{ z.label }}</button>
+</sc-for>
+</div>
+</fieldset>
+<div class="f"><label for="ph" class="lbl">رقم الهاتف <span style="color: #8696AE; font-weight: 400">— اختياري</span></label>
+<div style="display: flex; gap: 8px"><input id="ph" class="in" dir="ltr" placeholder="599 000 000" style="text-align: right"><span class="mono" style="flex: none; display: flex; align-items: center; padding: 0 14px; height: 50px; box-sizing: border-box; border-radius: 12px; border: 1px solid #26324A; background: #0D1526; font-size: 14px; color: #C3CEDF">+970</span></div></div>
+<div style="display: flex; gap: 10px">
+<button type="button" onClick="{{ back }}" style="font: inherit; height: 54px; padding: 0 22px; border-radius: 12px; border: 1px solid #26324A; background: transparent; color: #E6EDF7; font-weight: 600; cursor: pointer">رجوع</button>
+<button type="button" onClick="{{ finish }}" style="font: inherit; flex: 1; height: 54px; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; font-size: 16px; color: #FFFFFF; background: linear-gradient(135deg, #2563EB, #1990EE 55%, #14B8A6)">إنشاء الحساب</button>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<span style="width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(135deg,#2563EB,#14B8A6); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">حسابك جاهز يا طارق</h1><p style="margin: 6px 0 0; color: #A3B1C6">أرسلنا رابط التفعيل إلى بريدك. هذه أول ثلاث خطوات:</p></div>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px; background: #0D1526; border: 1px solid #26324A; border-radius: 14px; padding: 14px"><span class="mono" style="width: 30px; height: 30px; border-radius: 9px; background: #16213A; display: flex; align-items: center; justify-content: center; font-size: 13px">1</span>أضف موقعك الأول</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #0D1526; border: 1px solid #26324A; border-radius: 14px; padding: 14px"><span class="mono" style="width: 30px; height: 30px; border-radius: 9px; background: #16213A; display: flex; align-items: center; justify-content: center; font-size: 13px">2</span>سجّل أصولك أو استوردها من Excel</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #0D1526; border: 1px solid #26324A; border-radius: 14px; padding: 14px"><span class="mono" style="width: 30px; height: 30px; border-radius: 9px; background: #16213A; display: flex; align-items: center; justify-content: center; font-size: 13px">3</span>ادعُ فريق الصيانة</div>
+</div>
+<a href="Dashboard.dc.html" style="width: 100%; display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; color: #FFFFFF; background: linear-gradient(135deg, #2563EB, #1990EE 55%, #14B8A6)">ابدأ الإعداد</a>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+
+<!-- SIDE -->
+<div style="flex: 1 1 440px; min-width: 0; position: relative; overflow: hidden; background: radial-gradient(90% 60% at 10% 0%, rgba(37,99,235,0.4), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(20,184,166,0.3), transparent 60%), #0A1020; border-right: 1px solid #1A2440; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="position: relative">
+<div style="font-weight: 700; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.4; color: #FFFFFF">ما الذي ستنجزه<br><span class="grad">في أسبوع التجربة؟</span></div>
+</div>
+<ol style="position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0">
+<li style="display: flex; gap: 16px; padding-bottom: 22px; position: relative"><span style="position: absolute; right: 17px; top: 38px; bottom: 0; width: 2px; background: #22304D"></span><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">1</span><span><b style="font-weight: 600; display: block">اليوم الأول</b><span style="font-size: 14px; color: #A3B1C6">المواقع والأصول الحرجة مسجّلة، ورموز QR جاهزة للطباعة.</span></span></li>
+<li style="display: flex; gap: 16px; padding-bottom: 22px; position: relative"><span style="position: absolute; right: 17px; top: 38px; bottom: 0; width: 2px; background: #22304D"></span><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #16213A; border: 1px solid #2A3E6A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">2-3</span><span><b style="font-weight: 600; display: block">الأيام 2–3</b><span style="font-size: 14px; color: #A3B1C6">الأصول مرتبطة بالخدمات الحيوية، والفريق مدعو.</span></span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #16213A; border: 1px solid #2A3E6A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">7</span><span><b style="font-weight: 600; display: block">نهاية الأسبوع</b><span style="font-size: 14px; color: #A3B1C6">أول بلاغات محللة، وأوامر عمل مرتبة حسب الأثر.</span></span></li>
+</ol>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"></path></svg>بلا بطاقة ائتمان</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"></path></svg>دعوة الفريق كاملًا</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"></path></svg>تصدير بياناتك متى شئت</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 1, pw: '', sec: 2, size: 1, tried: false }; }
+  renderVals() {
+    const s = this.state;
+    const pw = s.pw;
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[A-Z]/.test(pw) || /[^A-Za-z0-9]/.test(pw)) score++;
+    if (pw.length >= 12) score++;
+    const short = pw.length > 0 && pw.length < 8;
+    if (short) score = 1;
+    const valid = pw.length >= 8 && score >= 2;
+    const showErr = s.tried && !valid;
+    const colors = ['#F87171', '#FBBF24', '#60A5FA', '#34D399'];
+    const meter = [0, 1, 2, 3].map((i) => 'flex: 1; height: 4px; border-radius: 4px; background: ' + (i < score ? colors[score - 1] : '#1E2A44'));
+    const hints = ['8 أحرف على الأقل، مع رقم ورمز.', 'ضعيفة — أضف رقمًا.', 'متوسطة — أضف رمزًا أو حرفًا كبيرًا.', 'جيدة.', 'قوية جدًا.'];
+    const SX = ['الرعاية الصحية', 'الجامعات والتعليم', 'المرافق والمياه', 'المصانع والإنتاج'];
+    const sectors = SX.map((label, i) => ({ label, on: s.sec === i, pick: () => this.setState({ sec: i }),
+      style: 'font: inherit; font-size: 14px; font-weight: 500; min-height: 48px; border-radius: 12px; cursor: pointer; ' + (s.sec === i ? 'background: rgba(37,99,235,0.18); color: #FFFFFF; border: 1.5px solid #3B82F6' : 'background: #0D1526; color: #C3CEDF; border: 1px solid #26324A') }));
+    const ZX = ['1–5', '6–20', '21–50', '+50'];
+    const sizes = ZX.map((label, i) => ({ label, on: s.size === i, pick: () => this.setState({ size: i }),
+      style: "flex: 1; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: 14px; height: 42px; border-radius: 9px; border: none; cursor: pointer; " + (s.size === i ? 'background: #2563EB; color: #FFFFFF' : 'background: transparent; color: #C3CEDF') }));
+    return {
+      s1: s.step === 1, s2: s.step === 2, done: s.step === 3, notDone: s.step < 3,
+      bar2: 'height: 4px; border-radius: 4px; background: ' + (s.step >= 2 ? 'linear-gradient(90deg,#2563EB,#14B8A6)' : '#1E2A44'),
+      lbl2: 'font-size: 13px; font-weight: 500; color: ' + (s.step >= 2 ? '#FFFFFF' : '#8696AE'),
+      meter, pw,
+      pwHint: showErr ? (pw ? 'كلمة المرور ضعيفة — استخدم 8 أحرف على الأقل مع رقم.' : 'أدخل كلمة مرور للمتابعة.') : (short ? 'قصيرة — ' + pw.length + ' من 8 أحرف على الأقل.' : hints[score]),
+      pwHintStyle: 'font-size: 13px; color: ' + (showErr ? '#FCA5A5' : (score === 0 ? '#8696AE' : colors[score - 1])),
+      pwInvalid: showErr ? 'true' : 'false',
+      pwStyle: showErr ? 'border: 1.5px solid #F87171; box-shadow: 0 0 0 4px rgba(248,113,113,0.12)' : '',
+      cantNext: valid ? 'false' : 'true',
+      nextStyle: 'font: inherit; height: 54px; border-radius: 12px; border: none; font-weight: 600; font-size: 16px; ' + (valid ? 'cursor: pointer; color: #FFFFFF; background: linear-gradient(135deg, #2563EB, #1990EE 55%, #14B8A6); box-shadow: 0 10px 30px -10px rgba(37,99,235,0.7)' : 'cursor: not-allowed; color: #A3B1C6; background: #1E2A44'),
+      setPw: (e) => this.setState({ pw: e.target.value }),
+      next: () => { if (valid) this.setState({ step: 2, tried: false }); else this.setState({ tried: true }); }, back: () => this.setState({ step: 1 }), finish: () => this.setState({ step: 3 }),
+      sectors, sizes
+    };
+  }
+}
+</script>
+</body>
+</html>

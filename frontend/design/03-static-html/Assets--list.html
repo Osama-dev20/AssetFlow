@@ -1,0 +1,195 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سجل الأصول — AssetFlow</title>
+
+<style>
+body{margin:0;background:#0A1020;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#60A5FA}a:hover{color:#93C5FD}
+.mono{font-family:'IBM Plex Mono',monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:#A3B1C6;font-size:15px}
+.nv:hover{background:#121C33;color:#FFFFFF}
+.nv.on{background:linear-gradient(90deg,rgba(37,99,235,.28),rgba(20,184,166,.14));color:#FFFFFF;font-weight:600;box-shadow:inset -3px 0 0 #34D399}
+.cnt{margin-inline-start:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:1px 8px;border-radius:999px;background:#16213A;color:#C3CEDF}
+.gh{font-size:12px;color:#8696AE;padding:14px 12px 6px}
+.card{background:#0F1729;border:1px solid #1E2A44;border-radius:20px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ok{color:#6EE7B7;background:rgba(52,211,153,.12)}.ok i{width:7px;height:7px;border-radius:50%;background:#34D399}
+.mt{color:#FCD34D;background:rgba(251,191,36,.12)}.mt i{width:7px;height:7px;border-radius:2px;background:#FBBF24}
+.out{color:#FCA5A5;background:rgba(248,113,113,.12)}.out i{width:9px;height:2.5px;border-radius:2px;background:#F87171}
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;border:none;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bp{background:linear-gradient(135deg,#2563EB,#1990EE 55%,#14B8A6);color:#FFFFFF}
+.bs{background:#0F1729;color:#E6EDF7;border:1px solid #26324A}
+.in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;height:48px;border-radius:12px;padding:0 14px;background:#0B1222;color:#FFFFFF;border:1px solid #26324A;outline:none}
+.in:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.lbl{font-size:14px;font-weight:500;color:#C3CEDF}
+.f{display:flex;flex-direction:column;gap:8px}
+.th{padding:12px 14px;font-weight:500;font-size:13px;color:#8696AE;text-align:right;white-space:nowrap}
+.td{padding:14px;border-top:1px solid #1A2440;font-size:14px;vertical-align:middle}
+</style>
+</head><body>
+
+<div dir="rtl" style="min-height: 1000px; position: relative; display: flex; flex-wrap: wrap; background: #0A1020; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7; overflow: hidden">
+
+<!-- SIDEBAR -->
+<aside style="flex: 1 1 260px; max-width: 100%; background: #0B1222; border-left: 1px solid #1A2440; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 4px 8px 14px"><img src="mark.png" alt="" style="width: 34px"><span dir="ltr" style="font-weight: 700; font-size: 21px; color: #FFFFFF">Asset<span class="grad">Flow</span></span></a>
+<nav aria-label="القائمة الرئيسية" style="display: flex; flex-direction: column; gap: 2px">
+<div class="gh">الرئيسية</div>
+<a href="Dashboard.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></g></svg>لوحة القيادة</a>
+<div class="gh">العمليات</div>
+<a href="Assets.dc.html" class="nv on" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg>سجل الأصول<span class="cnt">6</span></a>
+<a href="Sites.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13" /><path d="M9 21v-6h6v6" /></g></svg>المواقع والمنشآت<span class="cnt">4</span></a>
+<a href="Services.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>الخدمات الحرجة<span class="cnt" style="background: rgba(248,113,113,0.15); color: #FCA5A5">1 !</span></a>
+<a href="WorkOrders.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>أوامر العمل<span class="cnt">3</span></a>
+<a href="Preventive.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></g></svg>الصيانة الوقائية</a>
+<div class="gh">الإدارة</div>
+<a href="Team.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2" /></g></svg>الفريق والصلاحيات</a>
+<a href="Reports.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>التحليلات والتقارير</a>
+</nav>
+</aside>
+
+<!-- MAIN -->
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 28px; border-bottom: 1px solid #1A2440; background: rgba(11,18,34,0.8)">
+<nav aria-label="مسار التنقل" style="font-size: 14px; color: #8696AE"><a href="Dashboard.dc.html" style="color: #8696AE; text-decoration: none">لوحة القيادة</a> <span aria-hidden="true">/</span> <span style="color: #FFFFFF; font-weight: 500">سجل الأصول</span></nav>
+<button type="button" style="font: inherit; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 12px; border-radius: 12px; border: 1px solid #22304D; background: #0F1729; color: #E6EDF7; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">ط</span><span style="font-size: 14px; font-weight: 600">طارق</span></button>
+</header>
+
+<main style="padding: 28px; display: flex; flex-direction: column; gap: 18px; max-width: 1240px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">سجل الأصول</h1><p style="margin: 4px 0 0; color: #A3B1C6">كل المعدات، مواقعها، حالتها، والخدمات التي تعتمد عليها.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="btn bs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="#C3CEDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>استيراد Excel</button>
+<button data-qa-h="0" type="button" class="btn bp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" /></svg>تسجيل أصل جديد</button>
+</div>
+</div>
+
+<div role="tablist" aria-label="تصفية حسب الحالة" style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<button data-qa-h="1" type="button" role="tab" aria-selected="true" style="font: inherit; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer; background: #16213A; color: #FFFFFF; border: 1px solid #3B82F6">الكل<span class="mono" style="font-size: 12px; padding: 0 7px; border-radius: 999px; background: #1E2A44; color: #C3CEDF">6</span></button>
+
+<button data-qa-h="2" type="button" role="tab" aria-selected="false" style="font: inherit; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer; background: #0F1729; color: #A3B1C6; border: 1px solid #1E2A44">يعمل<span class="mono" style="font-size: 12px; padding: 0 7px; border-radius: 999px; background: #1E2A44; color: #C3CEDF">5</span></button>
+
+<button data-qa-h="3" type="button" role="tab" aria-selected="false" style="font: inherit; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer; background: #0F1729; color: #A3B1C6; border: 1px solid #1E2A44">تحت الصيانة<span class="mono" style="font-size: 12px; padding: 0 7px; border-radius: 999px; background: #1E2A44; color: #C3CEDF">1</span></button>
+
+<button data-qa-h="4" type="button" role="tab" aria-selected="false" style="font: inherit; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer; background: #0F1729; color: #A3B1C6; border: 1px solid #1E2A44">غير مرتبط بخدمة<span class="mono" style="font-size: 12px; padding: 0 7px; border-radius: 999px; background: rgba(251,191,36,0.15); color: #FCD34D">1</span></button>
+
+</div>
+
+<div class="card" style="overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; border-bottom: 1px solid #1A2440; align-items: center">
+<div style="flex: 2 1 260px; position: relative"><label for="q" class="sr">بحث</label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 14px; top: 13px"><g fill="none" stroke="#8696AE" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></g></svg><input data-qa-h="5" id="q" class="in" type="search" placeholder="بحث بالاسم أو الكود أو الفئة" style="height: 44px; padding-right: 42px"></div>
+<label style="flex: 1 1 200px"><span class="sr">الموقع</span><select class="in" style="height: 44px"><option>كل المواقع</option><option>محطة تحلية وضخ المياه</option><option>مستشفى الأمل التخصصي</option><option>مجمع المصانع الشمالية</option></select></label>
+
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 920px; border-collapse: collapse">
+<thead><tr style="background: #0C1426"><th class="th" style="width: 44px"><span class="sr">تحديد</span></th><th class="th">الأصل</th><th class="th">الكود</th><th class="th">الموقع</th><th class="th">الحالة</th><th class="th">الخدمات المعتمدة</th><th class="th">آخر صيانة</th><th class="th"><span class="sr">إجراءات</span></th></tr></thead>
+<tbody>
+
+<tr>
+<td class="td"><input data-qa-h="6" type="checkbox" aria-label="تحديد مضخة الطرد المركزي متعددة المراحل #1" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg></span><span><b style="display: block; font-weight: 600">مضخة الطرد المركزي متعددة المراحل #1</b><span style="font-size: 13px; color: #8696AE">المضخات وميكانيكا السوائل</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">AST-PUMP-101</span></td>
+<td class="td" style="color: #C3CEDF">محطة تحلية وضخ المياه المركزية</td>
+<td class="td">
+<span class="st ok"><i></i>يعمل</span>
+
+
+</td>
+<td class="td"><span style="font-size: 13px; color: #C3CEDF">خدمة حرجة واحدة</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">قبل 12 يومًا</td>
+<td class="td"><button type="button" aria-label="إجراءات مضخة الطرد المركزي متعددة المراحل #1" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></g></svg></button></td>
+</tr>
+
+<tr>
+<td class="td"><input data-qa-h="7" type="checkbox" aria-label="تحديد المولد الكهربائي التوربيني 1500kVA" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg></span><span><b style="display: block; font-weight: 600">المولد الكهربائي التوربيني 1500kVA</b><span style="font-size: 13px; color: #8696AE">الطاقة وتوليد الكهرباء</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">AST-GEN-204</span></td>
+<td class="td" style="color: #C3CEDF">مستشفى الأمل التخصصي</td>
+<td class="td">
+<span class="st ok"><i></i>يعمل</span>
+
+
+</td>
+<td class="td"><span style="font-size: 13px; color: #C3CEDF">2 خدمات حرجة</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">قبل 46 يومًا</td>
+<td class="td"><button type="button" aria-label="إجراءات المولد الكهربائي التوربيني 1500kVA" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></g></svg></button></td>
+</tr>
+
+<tr>
+<td class="td"><input data-qa-h="8" type="checkbox" aria-label="تحديد ضاغط ومولد الأكسجين الطبي" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg></span><span><b style="display: block; font-weight: 600">ضاغط ومولد الأكسجين الطبي</b><span style="font-size: 13px; color: #8696AE">المعدات الطبية الحرجة</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">AST-O2-302</span></td>
+<td class="td" style="color: #C3CEDF">مستشفى الأمل التخصصي</td>
+<td class="td">
+<span class="st ok"><i></i>يعمل</span>
+
+
+</td>
+<td class="td"><span style="font-size: 13px; color: #C3CEDF">خدمة حرجة واحدة</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">قبل 5 أيام</td>
+<td class="td"><button type="button" aria-label="إجراءات ضاغط ومولد الأكسجين الطبي" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></g></svg></button></td>
+</tr>
+
+<tr>
+<td class="td"><input data-qa-h="9" type="checkbox" aria-label="تحديد مضخة مياه الطرد المركزي #2 الاحتياطية" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg></span><span><b style="display: block; font-weight: 600">مضخة مياه الطرد المركزي #2 الاحتياطية</b><span style="font-size: 13px; color: #8696AE">المضخات وميكانيكا السوائل</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">AST-PUMP-102</span></td>
+<td class="td" style="color: #C3CEDF">محطة تحلية وضخ المياه المركزية</td>
+<td class="td">
+
+<span class="st mt"><i></i>تحت الصيانة</span>
+
+</td>
+<td class="td"><span style="font-size: 13px; color: #C3CEDF">خدمة حرجة واحدة</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">جارية الآن</td>
+<td class="td"><button type="button" aria-label="إجراءات مضخة مياه الطرد المركزي #2 الاحتياطية" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></g></svg></button></td>
+</tr>
+
+<tr>
+<td class="td"><input data-qa-h="10" type="checkbox" aria-label="تحديد وحدة التبريد الصناعي المركزي Chiller A" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg></span><span><b style="display: block; font-weight: 600">وحدة التبريد الصناعي المركزي Chiller A</b><span style="font-size: 13px; color: #8696AE">التبريد والتكييف الصناعي</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">AST-CHILL-401</span></td>
+<td class="td" style="color: #C3CEDF">مجمع المصانع الشمالية - نابلس</td>
+<td class="td">
+<span class="st ok"><i></i>يعمل</span>
+
+
+</td>
+<td class="td"><span style="font-size: 13px; color: #FCD34D">غير مرتبط — اربطه</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">قبل 30 يومًا</td>
+<td class="td"><button type="button" aria-label="إجراءات وحدة التبريد الصناعي المركزي Chiller A" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></g></svg></button></td>
+</tr>
+
+<tr>
+<td class="td"><input data-qa-h="11" type="checkbox" aria-label="تحديد محطة مضخات مكافحة الحريق UL/FM" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></g></svg></span><span><b style="display: block; font-weight: 600">محطة مضخات مكافحة الحريق UL/FM</b><span style="font-size: 13px; color: #8696AE">السلامة EHS</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">AST-FIRE-501</span></td>
+<td class="td" style="color: #C3CEDF">مجمع المصانع الشمالية - نابلس</td>
+<td class="td">
+<span class="st ok"><i></i>يعمل</span>
+
+
+</td>
+<td class="td"><span style="font-size: 13px; color: #C3CEDF">خدمة حرجة واحدة</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">قبل 8 أيام</td>
+<td class="td"><button type="button" aria-label="إجراءات محطة مضخات مكافحة الحريق UL/FM" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></g></svg></button></td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid #1A2440; font-size: 13px; color: #8696AE"><span>عرض 6 من 6 أصول</span><span>اضغط على أي صف لفتح تفاصيل الأصل</span></div>
+</div>
+</main>
+</div>
+
+<!-- DRAWER (slides from the left) -->
+
+
+<!-- TOAST -->
+
+</div>
+</body></html>

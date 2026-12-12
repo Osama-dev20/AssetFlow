@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سجل الأصول — AssetFlow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0A1020;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#60A5FA}a:hover{color:#93C5FD}
+.mono{font-family:'IBM Plex Mono',monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:#A3B1C6;font-size:15px}
+.nv:hover{background:#121C33;color:#FFFFFF}
+.nv.on{background:linear-gradient(90deg,rgba(37,99,235,.28),rgba(20,184,166,.14));color:#FFFFFF;font-weight:600;box-shadow:inset -3px 0 0 #34D399}
+.cnt{margin-inline-start:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:1px 8px;border-radius:999px;background:#16213A;color:#C3CEDF}
+.gh{font-size:12px;color:#8696AE;padding:14px 12px 6px}
+.card{background:#0F1729;border:1px solid #1E2A44;border-radius:20px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ok{color:#6EE7B7;background:rgba(52,211,153,.12)}.ok i{width:7px;height:7px;border-radius:50%;background:#34D399}
+.mt{color:#FCD34D;background:rgba(251,191,36,.12)}.mt i{width:7px;height:7px;border-radius:2px;background:#FBBF24}
+.out{color:#FCA5A5;background:rgba(248,113,113,.12)}.out i{width:9px;height:2.5px;border-radius:2px;background:#F87171}
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;border:none;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bp{background:linear-gradient(135deg,#2563EB,#1990EE 55%,#14B8A6);color:#FFFFFF}
+.bs{background:#0F1729;color:#E6EDF7;border:1px solid #26324A}
+.in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;height:48px;border-radius:12px;padding:0 14px;background:#0B1222;color:#FFFFFF;border:1px solid #26324A;outline:none}
+.in:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.lbl{font-size:14px;font-weight:500;color:#C3CEDF}
+.f{display:flex;flex-direction:column;gap:8px}
+.th{padding:12px 14px;font-weight:500;font-size:13px;color:#8696AE;text-align:right;white-space:nowrap}
+.td{padding:14px;border-top:1px solid #1A2440;font-size:14px;vertical-align:middle}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid #22304D;background:#0F1729;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.only-narrow{display:none}
+@media (max-width:760px){.only-wide{display:none}.only-narrow{display:flex}.ash .gh,.ash .setup{display:none!important}.ash nav{flex-direction:row!important;overflow-x:auto;gap:6px!important;padding-bottom:4px}.ash .nv{flex:none;width:auto;white-space:nowrap;min-height:44px}}
+</style>
+<style>@keyframes dIn{from{transform:translateX(-100%)}to{transform:none}}@keyframes fIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.drawer,.scrim{animation:none!important}}</style></helmet>
+<div dir="rtl" style="min-height: 1000px; position: relative; display: flex; flex-wrap: wrap; background: #0A1020; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7; overflow: hidden">
+
+<!-- SIDEBAR -->
+<aside class="ash" style="flex: 1 1 260px; max-width: 100%; background: #0B1222; border-left: 1px solid #1A2440; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 4px 8px 14px"><img src="/_blob/2ccf2186e5d59f3b5c70456491a3d96d" alt="" style="width: 34px"><span dir="ltr" style="font-weight: 700; font-size: 21px; color: #FFFFFF">Asset<span class="grad">Flow</span></span></a>
+<button type="button" style="font: inherit; display: flex; align-items: center; gap: 10px; text-align: right; background: #0F1729; border: 1px solid #1E2A44; border-radius: 14px; padding: 10px 12px; color: #E6EDF7; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">م</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; color: #8696AE">المنشأة</span><span style="display: block; font-size: 14px; font-weight: 600">مياه نابلس</span></span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5-5 5 5M7 14l5 5 5-5" fill="none" stroke="#8696AE" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<nav aria-label="القائمة الرئيسية" style="display: flex; flex-direction: column; gap: 2px">
+<div class="gh">الرئيسية</div>
+<a href="Dashboard.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></g></svg>لوحة القيادة</a>
+<div class="gh">العمليات</div>
+<a href="Assets.dc.html" class="nv on" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3 7.5 12 12l9-4.5M12 12v9"></path></g></svg>سجل الأصول<span class="cnt">7</span></a>
+<a href="Sites.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6"></path></g></svg>المواقع والمنشآت<span class="cnt">4</span></a>
+<a href="Services.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>الخدمات الحرجة<span class="cnt" style="background: rgba(248,113,113,0.15); color: #FCA5A5">1 !</span></a>
+<a href="Issues.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"></path><path d="M5.5 5.5 4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5l-1.5-7.5A2 2 0 0 0 16.5 4h-9a2 2 0 0 0-2 1.5z"></path></g></svg>بلاغات الأعطال<span class="cnt" style="background: rgba(96,165,250,0.15); color: #93C5FD">4</span></a>
+<a href="WorkOrders.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>أوامر العمل<span class="cnt">4</span></a>
+<a href="Preventive.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></g></svg>الصيانة الوقائية</a>
+<div class="gh">الإدارة</div>
+<a href="Team.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"></path></g></svg>الفريق والصلاحيات</a>
+<a href="Reports.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>التحليلات والتقارير</a>
+<a href="Settings.dc.html" class="nv"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"></path></g></svg>الإعدادات</a>
+</nav>
+<div class="setup" style="margin-top: auto; background: linear-gradient(160deg, rgba(37,99,235,0.18), rgba(20,184,166,0.08)); border: 1px solid #22304D; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><b style="font-weight: 600">اكتمال الإعداد</b><span class="mono" style="color: #6EE7B7">60%</span></div>
+<div style="height: 6px; border-radius: 6px; background: #16213A"><div style="height: 6px; border-radius: 6px; width: 60%; background: linear-gradient(90deg,#2563EB,#34D399)"></div></div>
+<span style="font-size: 12px; color: #A3B1C6">التالي: ربط الأصول بالخدمات الحرجة</span>
+</div>
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 28px; border-bottom: 1px solid #1A2440; background: rgba(11,18,34,0.8)"><nav aria-label="مسار التنقل" style="font-size: 14px; color: #8696AE; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><a href="Dashboard.dc.html" style="color: #8696AE; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px">لوحة القيادة</a> <span aria-hidden="true">/</span> <span style="color: #FFFFFF; font-weight: 500">سجل الأصول</span></nav><div style="display: flex; align-items: center; gap: 8px"><button type="button" class="ib" aria-label="الإشعارات — 3 جديدة"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9zM10 19a2 2 0 0 0 4 0" fill="none" stroke="#C3CEDF" stroke-width="1.8" stroke-linecap="round"></path></svg><span style="position: absolute; top: 9px; left: 10px; width: 8px; height: 8px; border-radius: 50%; background: #F87171; box-shadow: 0 0 0 2px #0F1729"></span></button><a href="Profile.dc.html" aria-label="ملفي الشخصي — طارق النابلسي، مدير المنظمة" style="font: inherit; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 12px; border-radius: 12px; border: 1px solid #22304D; background: #0F1729; color: #E6EDF7; text-decoration: none"><span style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #FFFFFF">ط</span><span style="line-height: 1.2"><span style="display: block; font-size: 14px; font-weight: 600">طارق النابلسي</span><span style="display: block; font-size: 11px; color: #8696AE">مدير المنظمة</span></span></a></div></header>
+
+<main style="padding: 28px; display: flex; flex-direction: column; gap: 18px; max-width: 1240px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">سجل الأصول</h1><p style="margin: 4px 0 0; color: #A3B1C6">كل المعدات، مواقعها، حالتها، والخدمات التي تعتمد عليها.</p></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="btn bs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="#C3CEDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>استيراد Excel</button>
+<button type="button" onClick="{{ openDrawer }}" class="btn bp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>تسجيل أصل جديد</button>
+</div>
+</div>
+
+<div role="tablist" aria-label="تصفية حسب الحالة" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}<span class="mono" style="{{ t.cs }}">{{ t.count }}</span></button>
+</sc-for>
+</div>
+
+<div class="card" style="overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; border-bottom: 1px solid #1A2440; align-items: center">
+<div style="flex: 2 1 260px; position: relative"><label for="q" class="sr">بحث</label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 14px; top: 13px"><g fill="none" stroke="#8696AE" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></g></svg><input id="q" class="in" type="search" onInput="{{ onQ }}" placeholder="بحث بالاسم أو الكود أو الفئة" style="height: 44px; padding-right: 42px"></div>
+<label style="flex: 1 1 200px"><span class="sr">الموقع</span><select class="in" style="height: 44px"><option>كل المواقع</option><option>محطة تحلية وضخ المياه</option><option>مستشفى الأمل التخصصي</option><option>مجمع المصانع الشمالية</option></select></label>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: #93C5FD; padding: 0 8px; position: relative">{{ selCount }} محدد ·
+<button type="button" onClick="{{ toggleBulk }}" aria-expanded="{{ bulkOpen }}" style="font: inherit; min-height: 40px; background: none; border: none; color: #60A5FA; cursor: pointer; padding: 0 4px">تغيير الحالة ▾</button> ·
+<button type="button" onClick="{{ exportSel }}" style="font: inherit; min-height: 40px; background: none; border: none; color: #60A5FA; cursor: pointer; padding: 0 4px">تصدير</button>
+<sc-if value="{{ bulkOpen }}" hint-placeholder-val="{{ false }}"><span role="menu" style="position: absolute; top: 44px; right: 0; z-index: 20; display: flex; flex-direction: column; min-width: 180px; padding: 6px; border-radius: 14px; background: #121C33; border: 1px solid #26324A; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6)"><sc-for list="{{ bulkOpts }}" as="o" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{ o.apply }}" style="font: inherit; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #E6EDF7; cursor: pointer; text-align: right"><span style="{{ o.dot }}"></span>{{ o.label }}</button></sc-for></span></sc-if>
+</span></sc-if>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 920px; border-collapse: collapse">
+<thead><tr style="background: #0C1426"><th class="th" style="width: 44px"><span class="sr">تحديد</span></th><th class="th">الأصل</th><th class="th">الكود</th><th class="th">الموقع</th><th class="th">الحالة</th><th class="th">الخدمات المعتمدة</th><th class="th">آخر صيانة</th><th class="th"><span class="sr">إجراءات</span></th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<tr style="{{ r.tr }}">
+<td class="td"><input type="checkbox" checked="{{ r.sel }}" onChange="{{ r.toggle }}" aria-label="تحديد {{ r.name }}" style="width: 18px; height: 18px; accent-color: #2563EB; margin: 0"></td>
+<td class="td"><a href="AssetDetail.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E6EDF7"><span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #16213A; border: 1px solid #22304D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3 7.5 12 12l9-4.5M12 12v9"></path></g></svg></span><span><b style="display: block; font-weight: 600">{{ r.name }}</b><span style="font-size: 13px; color: #8696AE">{{ r.cat }}</span></span></a></td>
+<td class="td"><span class="mono" dir="ltr" style="white-space: nowrap; font-size: 13px; font-weight: 500; color: #93C5FD; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); padding: 4px 8px; border-radius: 8px">{{ r.code }}</span></td>
+<td class="td" style="color: #C3CEDF">{{ r.site }}</td>
+<td class="td">
+<sc-if value="{{ r.isOk }}" hint-placeholder-val="{{ true }}"><span class="st ok"><i></i>يعمل</span></sc-if>
+<sc-if value="{{ r.isMt }}" hint-placeholder-val="{{ false }}"><span class="st mt"><i></i>تحت الصيانة</span></sc-if>
+<sc-if value="{{ r.isOut }}" hint-placeholder-val="{{ false }}"><span class="st out"><i></i>متوقف</span></sc-if>
+</td>
+<td class="td"><span style="{{ r.svcStyle }}">{{ r.svc }}</span></td>
+<td class="td" style="color: #A3B1C6; white-space: nowrap">{{ r.last }}</td>
+<td class="td"><button type="button" aria-label="إجراءات {{ r.name }}" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#A3B1C6"><circle cx="12" cy="5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="19" r="1.6"></circle></g></svg></button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 48px; text-align: center; color: #A3B1C6">لا توجد أصول مطابقة. <button type="button" onClick="{{ clear }}" style="font: inherit; background: none; border: none; color: #60A5FA; cursor: pointer">مسح البحث</button></div></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid #1A2440; font-size: 13px; color: #8696AE"><span>عرض {{ shown }} من {{ total }} أصول</span><span>اضغط على أي صف لفتح تفاصيل الأصل</span></div>
+</div>
+</main>
+</div>
+
+<!-- DRAWER (slides from the left) -->
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<div style="position: fixed; inset: 0; z-index: 40">
+<button type="button" aria-label="إغلاق النافذة" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: rgba(3,6,14,0.62); backdrop-filter: blur(2px); cursor: pointer"></button>
+<section role="dialog" aria-modal="true" aria-labelledby="dh" style="animation: dIn .28s cubic-bezier(.2,.8,.2,1); position: absolute; top: 0; bottom: 0; left: 0; width: min(560px, 100%); background: #0D1526; border-right: 1px solid #26324A; box-shadow: 40px 0 80px -20px rgba(0,0,0,0.7); display: flex; flex-direction: column">
+<div style="padding: 22px 24px 18px; border-bottom: 1px solid #1A2440; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg,#2563EB,#14B8A6); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"></path><path d="M3 7.5 12 12l9-4.5M12 12v9"></path></g></svg></span><div><h2 id="dh" style="margin: 0; font-weight: 700; font-size: 21px; color: #FFFFFF">تسجيل أصل جديد</h2><div style="font-size: 14px; color: #A3B1C6">ثلاث خطوات قصيرة · تُحفظ المسودة تلقائيًا</div></div></div>
+<button type="button" onClick="{{ closeDrawer }}" aria-label="إغلاق" style="width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid #26324A; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#C3CEDF" stroke-width="2" stroke-linecap="round"></path></svg></button>
+</div>
+<ol aria-label="الخطوات" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="{{ s.bar }}"></span><span style="{{ s.lbl }}">{{ s.label }}</span></li>
+</sc-for>
+</ol>
+</div>
+
+<div style="flex: 1; overflow-y: auto; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ st1 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div class="f"><label for="an" class="lbl">اسم الأصل <span style="color: #F87171">*</span></label><input id="an" class="in" value="{{ name }}" onInput="{{ setName }}" placeholder="مثال: مضخة الطرد المركزي #3"></div>
+<div class="f">
+<label for="ac" class="lbl">كود الأصل / QR <span style="color: #F87171">*</span></label>
+<div style="display: flex; gap: 8px"><input id="ac" class="in" dir="ltr" value="{{ code }}" onInput="{{ setCode }}" aria-describedby="ach" style="{{ codeStyle }}"><button type="button" onClick="{{ genCode }}" class="btn bs" style="height: 48px; font-size: 14px; flex: none">توليد تلقائي</button></div>
+<span id="ach" style="{{ codeHintStyle }}">{{ codeHint }}</span>
+</div>
+<div class="f"><label for="cat" class="lbl">الفئة</label><select id="cat" class="in" onChange="{{ setCat }}"><sc-for list="{{ cats }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.label }}</option></sc-for></select></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div class="f"><label for="site" class="lbl">الموقع التشغيلي <span style="color: #F87171">*</span></label><select id="site" class="in" onChange="{{ setSite }}"><sc-for list="{{ sites }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}" selected="{{ o.on }}">{{ o.label }}</option></sc-for></select></div>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend class="lbl" style="margin-bottom: 10px">الحالة التشغيلية <span style="color: #F87171">*</span></legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ statuses }}" as="x" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ x.on }}" onClick="{{ x.pick }}" style="{{ x.style }}"><span style="{{ x.dot }}"></span>{{ x.label }}</button></sc-for>
+</div></fieldset>
+<div class="f"><label for="spec" class="lbl">المواصفات والملاحظات <span style="color: #8696AE; font-weight: 400">— اختياري</span></label><textarea id="spec" rows="4" class="in" style="height: auto; padding: 12px 14px; resize: vertical" placeholder="السعة، القدرة التشغيلية، الشركة المصنّعة…"></textarea></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: #BFDBFE">ما الخدمات التي تتوقف إذا تعطّل هذا الأصل؟ هذا ما يجعل أولوية أعطاله دقيقة.</div>
+<sc-for list="{{ svcs }}" as="v" hint-placeholder-count="4">
+<label style="{{ v.row }}"><input type="checkbox" checked="{{ v.on }}" onChange="{{ v.toggle }}" style="width: 20px; height: 20px; accent-color: #2563EB; margin: 0; flex: none"><span style="flex: 1">{{ v.label }}</span><span style="{{ v.lvl }}">{{ v.crit }}</span></label>
+</sc-for>
+<span style="font-size: 13px; color: #8696AE">يمكنك التخطي والربط لاحقًا من صفحة الأصل.</span>
+</div>
+</sc-if>
+</div>
+
+<div style="padding: 16px 24px; border-top: 1px solid #1A2440; background: #0B1222; display: flex; gap: 10px; align-items: center">
+<sc-if value="{{ notFirst }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" class="btn bs">رجوع</button></sc-if>
+<span style="flex: 1"></span>
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ next }}" style="{{ nextStyle }}">التالي</button></sc-if>
+<sc-if value="{{ st3 }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ saveAndNew }}" class="btn bs">حفظ وإضافة آخر</button><button type="button" onClick="{{ save }}" class="btn bp">حفظ الأصل</button></sc-if>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- TOAST -->
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: fixed; bottom: 24px; right: 50%; transform: translateX(50%); z-index: 60; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); box-sizing: border-box; padding: 10px 10px 10px 16px; border-radius: 14px; background: #0F2A24; border: 1px solid rgba(52,211,153,0.4); box-shadow: 0 20px 50px -12px rgba(0,0,0,0.7); color: #E6EDF7; font-size: 14px">
+<span style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(52,211,153,0.18); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span>{{ toast }}</span>
+<button type="button" onClick="{{ dismissToast }}" aria-label="إغلاق التنبيه" style="font: inherit; width: 40px; height: 40px; flex: none; border-radius: 10px; border: none; background: transparent; color: #A3B1C6; cursor: pointer; font-size: 18px">×</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"drawerOpen":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: props.drawerOpen ?? true, step: 1, name: 'مضخة الطرد المركزي #3', code: 'AST-PUMP-101', codeTouched: true, cat: 0, site: 0, status: 0, f: 0, q: '', sel: {}, svc: { 0: true }, added: [], toast: '', over: {}, bulk: false }; }
+  renderVals() {
+    const s = this.state;
+    const D = [
+      ['مضخة الطرد المركزي متعددة المراحل #1', 'المضخات وميكانيكا السوائل', 'AST-PUMP-101', 'محطة تحلية وضخ المياه المركزية', 'ok', 1, 'قبل 12 يومًا'],
+      ['المولد الكهربائي التوربيني 1500kVA', 'الطاقة وتوليد الكهرباء', 'AST-GEN-204', 'مستشفى الأمل التخصصي', 'ok', 2, 'قبل 46 يومًا'],
+      ['ضاغط ومولد الأكسجين الطبي', 'المعدات الطبية الحرجة', 'AST-O2-302', 'مستشفى الأمل التخصصي', 'ok', 1, 'قبل 5 أيام'],
+      ['مضخة مياه الطرد المركزي #2 الاحتياطية', 'المضخات وميكانيكا السوائل', 'AST-PUMP-102', 'محطة تحلية وضخ المياه المركزية', 'mt', 1, 'جارية الآن'],
+      ['وحدة التبريد الصناعي المركزي Chiller A', 'التبريد والتكييف الصناعي', 'AST-CHILL-401', 'مجمع المصانع الشمالية - نابلس', 'ok', 0, 'قبل 30 يومًا'],
+      ['محطة مضخات مكافحة الحريق UL/FM', 'السلامة EHS', 'AST-FIRE-501', 'مجمع المصانع الشمالية - نابلس', 'ok', 1, 'قبل 8 أيام'],
+      ['لوحة إنارة المواقف الخارجية', 'الكهرباء والإنارة', 'AST-LGT-110', 'مستشفى الأمل التخصصي', 'ok', 1, 'قبل 60 يومًا'],
+      ...s.added
+    ].map((d, i) => s.over[i] ? [d[0], d[1], d[2], d[3], s.over[i], d[5], d[6]] : d);
+    const CATS = ['المضخات وميكانيكا السوائل', 'الطاقة وتوليد الكهرباء', 'التبريد والتكييف الصناعي', 'المعدات الطبية الحرجة', 'السلامة ومكافحة الحريق'];
+    const SITES = ['محطة تحلية وضخ المياه المركزية', 'مستشفى الأمل التخصصي', 'مجمع المصانع الشمالية - نابلس'];
+    const cats = CATS.map((label, i) => ({ label, v: String(i), on: s.cat === i }));
+    const sites = SITES.map((label, i) => ({ label, v: String(i), on: s.site === i }));
+    const fresh = { step: 1, name: '', code: '', codeTouched: false, cat: 0, site: 0, status: 0, svc: {} };
+    const T = [['all', 'الكل'], ['ok', 'يعمل'], ['mt', 'تحت الصيانة'], ['nolink', 'غير مرتبط بخدمة']];
+    const count = (k) => D.filter((d) => k === 'all' || (k === 'nolink' ? d[5] === 0 : d[4] === k)).length;
+    const tabs = T.map(([k, label], i) => ({ label, count: count(k), on: s.f === i, pick: () => this.setState({ f: i }),
+      style: 'font: inherit; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer; ' + (s.f === i ? 'background: #16213A; color: #FFFFFF; border: 1px solid #3B82F6' : 'background: #0F1729; color: #A3B1C6; border: 1px solid #1E2A44'),
+      cs: 'font-size: 12px; padding: 0 7px; border-radius: 999px; ' + (k === 'nolink' ? 'background: rgba(251,191,36,0.15); color: #FCD34D' : 'background: #1E2A44; color: #C3CEDF') }));
+    const fk = T[s.f][0];
+    const ql = s.q.trim().toLowerCase();
+    const rows = D.map((d, i) => ({ d, i })).filter(({ d }) => (fk === 'all' || (fk === 'nolink' ? d[5] === 0 : d[4] === fk)) && (!ql || d[0].includes(s.q.trim()) || d[2].toLowerCase().includes(ql) || d[1].includes(s.q.trim()))).map(({ d, i }) => ({
+      name: d[0], cat: d[1], code: d[2], site: d[3], isOk: d[4] === 'ok', isMt: d[4] === 'mt', isOut: d[4] === 'out', last: d[6], sel: !!s.sel[i],
+      svc: d[5] === 0 ? 'غير مرتبط — اربطه' : (d[5] === 1 ? 'خدمة حرجة واحدة' : d[5] + ' خدمات حرجة'),
+      svcStyle: 'font-size: 13px; ' + (d[5] === 0 ? 'color: #FCD34D' : 'color: #C3CEDF'),
+      tr: s.sel[i] ? 'background: rgba(37,99,235,0.08)' : '',
+      toggle: () => this.setState({ sel: { ...s.sel, [i]: !s.sel[i] } }) }));
+    const selCount = Object.values(s.sel).filter(Boolean).length;
+    const existing = D.map((d) => d[2]);
+    const code = s.code.trim().toUpperCase();
+    const dup = existing.includes(code);
+    const emptyCode = !code;
+    const bad = dup || emptyCode;
+    const SL = ['الأساسيات', 'الموقع والحالة', 'الخدمات المرتبطة'];
+    const steps = SL.map((label, i) => ({ label: (i + 1) + ' · ' + label,
+      bar: 'height: 4px; border-radius: 4px; background: ' + (i + 1 <= s.step ? 'linear-gradient(90deg,#2563EB,#14B8A6)' : '#1E2A44'),
+      lbl: 'font-size: 13px; font-weight: 500; color: ' + (i + 1 === s.step ? '#FFFFFF' : (i + 1 < s.step ? '#6EE7B7' : '#8696AE')) }));
+    const ST = [['يعمل', '#34D399', '50%'], ['تحت الصيانة', '#FBBF24', '2px'], ['متوقف', '#F87171', '2px']];
+    const statuses = ST.map(([label, c, r], i) => ({ label, on: s.status === i, pick: () => this.setState({ status: i }),
+      dot: 'width: 9px; height: ' + (i === 2 ? '3px' : '9px') + '; border-radius: ' + r + '; background: ' + c,
+      style: 'font: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 12px; cursor: pointer; font-size: 14px; ' + (s.status === i ? 'background: rgba(37,99,235,0.15); color: #FFFFFF; border: 1.5px solid #3B82F6' : 'background: #0B1222; color: #C3CEDF; border: 1px solid #26324A') }));
+    const SV = [['تزويد مياه محطة التحلية', 'حرجة', '#FCA5A5', 'rgba(248,113,113,.12)'], ['الطاقة الاحتياطية', 'عالية', '#FCD34D', 'rgba(251,191,36,.12)'], ['الأكسجين الطبي', 'حرجة', '#FCA5A5', 'rgba(248,113,113,.12)'], ['تكييف المكاتب', 'منخفضة', '#C3CEDF', '#16213A']];
+    const svcs = SV.map(([label, crit, c, bg], i) => ({ label, crit, on: !!s.svc[i], toggle: () => this.setState({ svc: { ...s.svc, [i]: !s.svc[i] } }),
+      lvl: 'font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 8px; color: ' + c + '; background: ' + bg,
+      row: 'display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; border-radius: 14px; cursor: pointer; ' + (s.svc[i] ? 'background: rgba(37,99,235,0.1); border: 1.5px solid #3B82F6' : 'background: #0B1222; border: 1px solid #26324A') }));
+    const blockNext = s.step === 1 && (bad || !s.name.trim());
+    const neutral = emptyCode && !s.codeTouched;
+    const record = () => {
+      const links = Object.values(s.svc).filter(Boolean).length;
+      return [s.name.trim(), CATS[s.cat], code, SITES[s.site], ['ok', 'mt', 'out'][s.status], links, 'أُضيف الآن'];
+    };
+    const canSave = !bad && !!s.name.trim();
+    const flash = (msg) => { clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 4000); return msg; };
+    return {
+      open: s.open, openDrawer: () => this.setState({ open: true, ...fresh }), closeDrawer: () => this.setState({ open: false }),
+      save: () => { if (!canSave) return this.setState({ step: 1, codeTouched: true }); this.setState({ added: [...s.added, record()], open: false, f: 0, q: '', toast: flash('تم حفظ «' + s.name.trim() + '» في سجل الأصول.') }); },
+      saveAndNew: () => { if (!canSave) return this.setState({ step: 1, codeTouched: true }); this.setState({ added: [...s.added, record()], ...fresh, toast: flash('تم حفظ «' + s.name.trim() + '» — أدخل الأصل التالي.') }); },
+      bulkOpen: s.bulk, toggleBulk: () => this.setState({ bulk: !s.bulk }),
+      bulkOpts: [['ok', 'يعمل', '#34D399'], ['mt', 'تحت الصيانة', '#FBBF24'], ['out', 'متوقف', '#F87171']].map(([k, label, c]) => ({ label, dot: 'width: 9px; height: 9px; border-radius: 50%; background: ' + c,
+        apply: () => { const ids = Object.keys(s.sel).filter((k2) => s.sel[k2]); const over = { ...s.over }; ids.forEach((k2) => { over[k2] = k; });
+          this.setState({ over, bulk: false, sel: {}, toast: flash('تغيّرت حالة ' + ids.length + ' أصول إلى «' + label + '».') }); } })),
+      exportSel: () => this.setState({ toast: flash('صُدّر ' + selCount + ' أصول إلى ملف Excel.') }),
+      hasToast: !!s.toast, toast: s.toast, dismissToast: () => this.setState({ toast: '' }),
+      cats, sites, setCat: (e) => this.setState({ cat: Number(e.target.value) }), setSite: (e) => this.setState({ site: Number(e.target.value) }),
+      total: D.length,
+      tabs, rows, shown: rows.length, empty: rows.length === 0, hasSel: selCount > 0, selCount,
+      onQ: (e) => this.setState({ q: e.target.value }), clear: () => this.setState({ q: '', f: 0 }),
+      steps, st1: s.step === 1, st2: s.step === 2, st3: s.step === 3, notFirst: s.step > 1, notLast: s.step < 3,
+      next: () => { if (!blockNext) this.setState({ step: s.step + 1 }); }, back: () => this.setState({ step: s.step - 1 }),
+      nextStyle: 'font: inherit; height: 44px; padding: 0 24px; border-radius: 12px; border: none; font-weight: 600; font-size: 15px; ' + (blockNext ? 'background: #1E2A44; color: #8696AE; cursor: not-allowed' : 'background: linear-gradient(135deg,#2563EB,#1990EE 55%,#14B8A6); color: #FFFFFF; cursor: pointer'),
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }),
+      code: s.code, setCode: (e) => this.setState({ code: e.target.value, codeTouched: true }),
+      genCode: () => { const P = ['PUMP', 'GEN', 'CHILL', 'MED', 'FIRE'][s.cat]; let c; do { c = 'AST-' + P + '-' + (103 + Math.floor(Math.random() * 800)); } while (existing.includes(c)); this.setState({ code: c, codeTouched: true }); },
+      codeStyle: "font-family: 'IBM Plex Mono', monospace; text-align: right; " + (neutral ? '' : bad ? 'border: 1.5px solid #F87171; box-shadow: 0 0 0 4px rgba(248,113,113,0.12)' : 'border: 1.5px solid #34D399'),
+      codeHint: neutral ? 'كود فريد لكل أصل — اكتبه أو اضغط «توليد تلقائي».' : emptyCode ? 'الكود مطلوب.' : (dup ? 'هذا الكود مستخدم لأصل آخر — استخدم «توليد تلقائي».' : 'الكود متاح ✓'),
+      codeHintStyle: 'font-size: 13px; color: ' + (neutral ? '#8696AE' : bad ? '#FCA5A5' : '#6EE7B7'),
+      statuses, svcs
+    };
+  }
+}
+</script>
+</body>
+</html>
