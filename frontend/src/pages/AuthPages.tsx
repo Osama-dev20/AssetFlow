@@ -8,6 +8,7 @@ import {
   Eye, EyeOff, Globe, Zap, Shield, Wrench, AlertTriangle
 } from 'lucide-react';
 import { soundManager } from '../lib/soundEffects';
+import { roleHomePage } from '../lib/roles';
 import { OtpInput } from '../components/ui/otp-input';
 
 export const AuthPages: React.FC<{ initialMode?: 'login' | 'signup' }> = ({ initialMode = 'login' }) => {
@@ -71,6 +72,7 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
     const roleMap: Record<string, TeamMember['role']> = {
       maintenance_manager: 'admin',
       technician: 'technician',
+      reporter: 'reporter',
     };
 
     const mappedRole = roleMap[user.role];
@@ -87,8 +89,8 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
       id: String(user.id),
       name: user.name,
       role: mappedRole,
-      roleArabic: mappedRole === 'admin' ? 'مدير المنظمة' : 'فني صيانة',
-      roleEn: mappedRole === 'admin' ? 'Maintenance Manager' : 'Technician',
+      roleArabic: mappedRole === 'admin' ? 'مدير المنظمة' : mappedRole === 'reporter' ? 'مبلّغ' : 'فني صيانة',
+      roleEn: mappedRole === 'admin' ? 'Maintenance Manager' : mappedRole === 'reporter' ? 'Reporter' : 'Technician',
       email: user.email,
       phone: '',
       initials: user.name
@@ -108,11 +110,9 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
     };
 
     setCurrentUser(mappedUser);
-    setSelectedDemoRole(mappedRole);
+    setSelectedDemoRole(mappedRole as 'admin' | 'technician' | 'reporter');
 
-    setCurrentPage(
-      mappedRole === 'technician' ? 'tech-portal' : 'dashboard'
-    );
+    setCurrentPage(roleHomePage(mappedRole));
 
     soundManager.playSuccess();
     triggerCelebration();
@@ -148,7 +148,7 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
   const handleForgotSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     soundManager.playCardSwitch();
-    setMode('otp');
+    showToast(isEn ? 'Password reset unavailable' : 'استعادة كلمة المرور غير متاحة', undefined, 'info');
     showToast(
       isEn ? 'Verification code sent' : 'تم إرسال رمز التحقق', 
       isEn ? 'Demo OTP code is: 849201' : 'رمز التحقق التجريبي هو: 849201', 
@@ -202,7 +202,7 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
   const handleSignupStep1 = (e: React.FormEvent) => {
     e.preventDefault();
     soundManager.playCardSwitch();
-    setMode('signup-2');
+    showToast(isEn ? 'Registration unavailable' : 'التسجيل غير متاح', isEn ? 'Ask your administrator to create an account.' : 'اطلب من مدير النظام إنشاء حساب.', 'info');
   };
 
   const handleSignupStep2 = (e: React.FormEvent) => {
@@ -305,12 +305,10 @@ const handleLoginSubmit = async (e: React.FormEvent) => {
 
                   <button
                     type="button"
-                    disabled
-                    aria-disabled="true"
-                    title={isEn ? 'Not available yet' : 'غير متاح حالياً'}
-                    className="flex-1 min-w-[90px] h-10 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#101A2E] text-[#C3CEDF] border border-[#26324A] opacity-50 cursor-not-allowed"
+                    onClick={() => { setSelectedDemoRole('reporter'); setEmail('reporter@example.com'); setPassword('password'); }}
+                    className="flex-1 min-w-[90px] h-10 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#101A2E] text-[#C3CEDF] border border-[#26324A] cursor-pointer"
                   >
-                    {isEn ? 'Reporter · Unavailable' : 'مُبلِّغ · غير متاح'}
+                    {isEn ? 'Reporter' : 'مُبلِّغ'}
                   </button>
                 </div>
               </div>

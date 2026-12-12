@@ -1,0 +1,226 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Assets.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "app",
+      "title": "سجل الأصول + درج الإضافة",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Audit.dc.html": {
+      "h": 2200,
+      "page": "review",
+      "title": "المراجعة: المشكلات والتحسينات",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Dashboard.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "is_interactive": true,
+      "page": "app",
+      "title": "لوحة القيادة",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Login.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "site",
+      "title": "تسجيل الدخول — بوابة واحدة",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 7800,
+      "is_interactive": true,
+      "page": "site",
+      "title": "الصفحة الرئيسية — بدون بوابة مقدمة",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Signup.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "site",
+      "title": "إنشاء حساب — خطوتان",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "AssetDetail.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "app",
+      "title": "تفاصيل الأصل — السجل، الخدمات، القطع",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "WorkOrders.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "app",
+      "title": "أوامر العمل — أولوية قابلة للتفسير",
+      "w": 1440,
+      "x": 0,
+      "y": 1500
+    },
+    "Services.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "app",
+      "title": "الخدمات الحرجة — خريطة الاعتماد والمحاكاة",
+      "w": 1440,
+      "x": 1520,
+      "y": 1500
+    },
+    "Preventive.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "app",
+      "title": "الصيانة الوقائية — التقويم والخطط",
+      "w": 1440,
+      "x": 3040,
+      "y": 1500
+    },
+    "Sites.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "المواقع والمنشآت",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Team.dc.html": {
+      "expand": "fill",
+      "h": 1050,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "الفريق والصلاحيات",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Reports.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "التحليلات والتقارير",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Settings.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "الإعدادات — نموذج الأولوية",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-20T05:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "site",
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "site",
+      "text": "الموقع التعريفي، الدخول، وإنشاء الحساب",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "app",
+      "text": "التشغيل اليومي: القيادة، الأصول، أوامر العمل، الخدمات، الصيانة",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "app",
+      "text": "العمليات: أوامر العمل · الخدمات الحرجة · الصيانة الوقائية",
+      "w": 240,
+      "x": 0,
+      "y": 1300
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "admin",
+      "text": "الإدارة: المواقع، الفريق، التقارير، الإعدادات",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Login.dc.html",
+    "Signup.dc.html",
+    "Dashboard.dc.html",
+    "Assets.dc.html",
+    "AssetDetail.dc.html",
+    "WorkOrders.dc.html",
+    "Services.dc.html",
+    "Preventive.dc.html",
+    "Sites.dc.html",
+    "Team.dc.html",
+    "Reports.dc.html",
+    "Settings.dc.html",
+    "Audit.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "site",
+      "name": "الموقع التعريفي والدخول"
+    },
+    {
+      "id": "app",
+      "name": "التشغيل اليومي"
+    },
+    {
+      "id": "admin",
+      "name": "الإدارة والتحليلات"
+    },
+    {
+      "id": "review",
+      "name": "مراجعة تجربة المستخدم"
+    }
+  ],
+  "title": "AssetFlow — التصميم الكامل للمنصة"
+}

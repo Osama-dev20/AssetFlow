@@ -1,31 +1,18 @@
-# AssetFlow frontend — Laravel integration status
+# AssetFlow — integration candidate (Sprint 1–5)
+Base: frontend(1).zip, compared against frontend.zip and AssetFlow-Backend-develop.zip. Latest frontend already includes earlier API services; retained its design and role pages. Backend unchanged.
 
-This package is an **integration work-in-progress**, NOT a fully completed production application. It is based on the backend ZIP supplied in this conversation.
+| Scope | Status |
+|---|---|
+| S1 assets/sites/services/users/auth | Existing integration retained; manager GETs previously tested by user, not retested in this version |
+| S2 issues / Gemini | Existing API integration retained; reporter login and own issue list enabled; AI needs real credentials and testing |
+| S3 priorities | Existing logic retained; server detail fetched on linked issue navigation; configurable weights not supported |
+| S4 work orders | Existing APIs retained; manager drawer now selects existing issue (manager cannot POST issues); technician detail enrichment; real workflow untested |
+| S5 dashboard | Overview + recent activity connected to documented endpoints |
+| S5 asset histories | Both dedicated endpoints connected, cursor next/prev, loading/error/empty states |
 
-## Connected to Laravel routes
-- Sanctum session login, `/api/me`, logout (existing implementation; retained).
-- GET lists for assets, sites, critical services, users and issues. Assets/issues use backend data rather than localStorage/demo seeds.
-- POST assets and sites; PATCH asset status (backend status enum is mapped).
-- POST issues; POST issue AI analysis (actual Laravel endpoint, not simulated); PATCH issue manual severity (low/medium/high only).
-- Basic error messages for the above actions.
-
-## Not supported by supplied backend routes
-- Work order CRUD/assignment/status: no work-order routes in `routes/api.php` in this ZIP, despite sprint foundation files. Frontend creation/status now refuses to fake server success.
-- Preventive maintenance endpoints, dashboard statistics, priority settings, audit log endpoints.
-- Critical service runtime status: backend stores `criticality`, not `stable/at_risk/down`.
-- Team invitation: backend POST `/api/users` requires a password, and does not send invitation emails. UI blocks its old fake success.
-- OAuth, password reset and signup workflows: do not treat demo screens as real backend flows.
-- UI fields not represented by backend schema (e.g. asset warranty, spare parts, service operational metrics) are placeholders until endpoints exist.
-
-## Running locally
-1. Backend: configure your own `.env`, database, migrations and seeding; start Laravel at `http://localhost:8000`.
-2. Frontend: `npm ci` then `npm run dev`.
-3. Optional: copy `.env.example` to `.env.local` and change `VITE_API_BASE_URL`.
-4. Use **localhost** on both ports to allow Sanctum cookies and ensure Laravel's `SANCTUM_STATEFUL_DOMAINS` and CORS allow the Vite port.
-5. Login with a real seeded backend user; do not use the legacy demo flows.
-
-## Verification limits
-- TypeScript/TSX transpilation syntax checked for edited files.
-- Full `npm run build` and browser/Laravel integration tests **not run**: dependencies could not be installed from offline npm cache in this environment.
-- Live API calls were not tested against your database or Gemini key.
-- Backend was **not changed**.
+## Known limitations
+- Backend denies technician access to general asset registry. UI indicates limitation; assigned order detail contains asset identity. No backend permission change made.
+- Registration/password reset endpoints absent; initial form submission now reports unavailable rather than simulated success. Invitations, preventive maintenance, audit persistence, configurable priority weights, parts/MTBF and detailed reports lack complete backend support. Some existing UI-only metrics and simulator states remain; do not interpret them as verified server data.
+- Existing user-management and other write flows need end-to-end verification; not every UI action has an API.
+- Latest backend CORS allows localhost:5173 only; frontend dev port now 5173 strict. Use localhost consistently, not 127.0.0.1.
+- Full npm build/typecheck and Laravel/browser tests not run: dependency cache lacks Vite and other packages. Syntax transpilation of 51 TS/TSX files succeeded; 8 mocked contract assertions passed. This is a testing candidate, not production certification.

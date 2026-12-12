@@ -1,0 +1,318 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Assets.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "سجل الأصول",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Audit.dc.html": {
+      "h": 2200,
+      "page": "handoff",
+      "title": "مراجعة تجربة المستخدم",
+      "w": 1440,
+      "x": 1520,
+      "y": 800,
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "Dashboard.dc.html": {
+      "expand": "fill",
+      "h": 1220,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "لوحة القيادة — ملخص المؤسسة وآخر النشاطات (Sprint 5)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Login.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "site",
+      "title": "تسجيل الدخول — حساب لكل دور",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 7800,
+      "is_interactive": true,
+      "page": "site",
+      "title": "الصفحة الرئيسية",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Signup.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "site",
+      "title": "طلب تسجيل منشأة",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "AssetDetail.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "تفاصيل الأصل — سجل البلاغات وسجل الصيانة (Sprint 5)",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "WorkOrders.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "أوامر العمل — القائمة، التفاصيل، تعيين الفني (Sprint 4)",
+      "w": 1440,
+      "x": 0,
+      "y": 3100
+    },
+    "Services.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "الخدمات الحرجة",
+      "w": 1440,
+      "x": 0,
+      "y": 1550
+    },
+    "Preventive.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "الصيانة الوقائية",
+      "w": 1440,
+      "x": 1520,
+      "y": 3100
+    },
+    "Sites.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "المواقع والمنشآت",
+      "w": 1440,
+      "x": 1520,
+      "y": 1550
+    },
+    "Team.dc.html": {
+      "expand": "fill",
+      "h": 1050,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "الفريق والصلاحيات",
+      "w": 1440,
+      "x": 3040,
+      "y": 1550
+    },
+    "Reports.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "التحليلات والتقارير",
+      "w": 1440,
+      "x": 3040,
+      "y": 3100
+    },
+    "Settings.dc.html": {
+      "expand": "fill",
+      "h": 1150,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "الإعدادات وقواعد الأولوية",
+      "w": 1440,
+      "x": 4560,
+      "y": 3100
+    },
+    "Report.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "reporter",
+      "title": "تطبيق المُبلِّغ — الرئيسية، البلاغات (حسب الحالة + تسجيل بلاغ)، ملفي",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Issues.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "بلاغات الأعطال — التحليل، الأثر، الأولوية، أمر العمل (Sprint 2–4)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "S2Access.dc.html": {
+      "expand": "fill",
+      "h": 640,
+      "is_interactive": true,
+      "page": "handoff",
+      "title": "حالات الوصول 401 / 403 / 404",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "S2Spec.dc.html": {
+      "expand": "fill",
+      "h": 3100,
+      "is_interactive": true,
+      "page": "handoff",
+      "title": "التسليم Sprint 2 + 3: البلاغات والتحليل والأولوية",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Profile.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "manager",
+      "title": "ملفي — مدير المنظمة",
+      "w": 1440,
+      "x": 4560,
+      "y": 1550
+    },
+    "Tech.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "tech",
+      "title": "تطبيق الفني — لوحتي، مهامي (بدء · توثيق · إكمال)، الأصول، ملفي",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "S45Spec.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "is_interactive": true,
+      "page": "handoff",
+      "title": "التسليم Sprint 4 + 5: أوامر العمل، الفني، السجلات، الملخص",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-20T05:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "site",
+    "view": "canvas"
+  },
+  "notes": {
+    "n1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "site",
+      "text": "الدخول واحد — وكل حساب ينقلك إلى تطبيق دوره: admin@ · tech@ · reporter@ (كلمة المرور: demo-pass-2026)",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n2": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "manager",
+      "text": "مدير المنظمة (الأدمن) — يرى ويتحكم بكل شيء: الأصول، المواقع، الخدمات، البلاغات (تحليل + أثر + أولوية + أمر عمل)، أوامر العمل، الصيانة، الفريق، التقارير، الإعدادات",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n3": {
+      "kind": "title1",
+      "maxW": 3000,
+      "page": "tech",
+      "text": "الفني — مهامي: بدء التنفيذ، التشخيص والإصلاح، الإكمال (⚙ لمحاكاة الحالات)",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n4": {
+      "kind": "title1",
+      "maxW": 3000,
+      "page": "reporter",
+      "text": "المُبلِّغ — الرئيسية، البلاغات مصنّفة حسب الحالة مع زر «تسجيل بلاغ»، ملفي (⚙ لمحاكاة الحالات)",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "n5": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "handoff",
+      "text": "للمطورين: العقود والحالات ومطابقة أدلة Sprint 2 إلى 5",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Login.dc.html",
+    "Signup.dc.html",
+    "Dashboard.dc.html",
+    "Issues.dc.html",
+    "Assets.dc.html",
+    "AssetDetail.dc.html",
+    "Services.dc.html",
+    "Sites.dc.html",
+    "Team.dc.html",
+    "Profile.dc.html",
+    "Tech.dc.html",
+    "Report.dc.html",
+    "S2Spec.dc.html",
+    "S2Access.dc.html",
+    "Audit.dc.html",
+    "WorkOrders.dc.html",
+    "Preventive.dc.html",
+    "Reports.dc.html",
+    "Settings.dc.html",
+    "S45Spec.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "site",
+      "name": "1 · الموقع والدخول"
+    },
+    {
+      "id": "manager",
+      "name": "2 · مدير المنظمة (الأدمن)"
+    },
+    {
+      "id": "tech",
+      "name": "3 · الفني"
+    },
+    {
+      "id": "reporter",
+      "name": "4 · المُبلِّغ"
+    },
+    {
+      "id": "handoff",
+      "name": "5 · التسليم والحالات"
+    }
+  ],
+  "title": "AssetFlow — مرحلة ٤ و٥"
+}

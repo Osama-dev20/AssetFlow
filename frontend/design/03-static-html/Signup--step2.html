@@ -1,0 +1,102 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إنشاء حساب — AssetFlow</title>
+
+<style>
+body{margin:0;background:#070B16;color:#E6EDF7;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+a{color:#60A5FA}a:hover{color:#93C5FD}
+.mono{font-family:'IBM Plex Mono',monospace}
+.grad{background:linear-gradient(90deg,#3B82F6,#22C7B8 60%,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.in{font:inherit;font-size:15px;width:100%;box-sizing:border-box;height:50px;border-radius:12px;padding:0 16px;background:#0D1526;color:#FFFFFF;border:1px solid #26324A;outline:none}
+.in:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.lbl{font-size:14px;font-weight:500;color:#C3CEDF}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+</style>
+</head><body>
+
+<div dir="rtl" style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #070B16; font-family: 'IBM Plex Sans Arabic', sans-serif; color: #E6EDF7">
+
+<!-- FORM -->
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; padding: 28px clamp(20px, 5vw, 72px)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><img src="mark.png" alt="" style="width: 36px"><span dir="ltr" style="font-weight: 700; font-size: 22px; color: #FFFFFF">Asset<span class="grad">Flow</span></span></a>
+<span style="font-size: 14px; color: #A3B1C6">لديك حساب؟ <a href="Login.dc.html" style="font-weight: 600; text-decoration: none">سجّل الدخول</a></span>
+</div>
+
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0">
+<div style="width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 22px">
+
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<ol aria-label="مراحل التسجيل" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 8px">
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 4px; background: linear-gradient(90deg,#2563EB,#14B8A6)"></span><span style="font-size: 13px; color: #FFFFFF; font-weight: 500">1 · حسابك</span></li>
+<li style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 4px; background: linear-gradient(90deg,#2563EB,#14B8A6)"></span><span style="font-size: 13px; font-weight: 500; color: #FFFFFF">2 · منشأتك</span></li>
+</ol>
+</div>
+
+
+
+
+
+<form style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 style="margin: 0; font-weight: 700; font-size: 30px; color: #FFFFFF">أخبرنا عن منشأتك</h1><p style="margin: 6px 0 0; color: #A3B1C6">نجهّز لك القوالب والخدمات الحرجة المناسبة لقطاعك.</p></div>
+<div class="f"><label for="org" class="lbl">اسم المنشأة</label><input id="org" class="in" value="محطة تحلية مياه نابلس"></div>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="lbl" style="margin-bottom: 10px">القطاع</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+
+<button data-qa-h="0" type="button" aria-pressed="false" style="font: inherit; font-size: 14px; font-weight: 500; min-height: 48px; border-radius: 12px; cursor: pointer; background: #0D1526; color: #C3CEDF; border: 1px solid #26324A">الرعاية الصحية</button>
+
+<button data-qa-h="1" type="button" aria-pressed="false" style="font: inherit; font-size: 14px; font-weight: 500; min-height: 48px; border-radius: 12px; cursor: pointer; background: #0D1526; color: #C3CEDF; border: 1px solid #26324A">الجامعات والتعليم</button>
+
+<button data-qa-h="2" type="button" aria-pressed="true" style="font: inherit; font-size: 14px; font-weight: 500; min-height: 48px; border-radius: 12px; cursor: pointer; background: rgba(37,99,235,0.18); color: #FFFFFF; border: 1.5px solid #3B82F6">المرافق والمياه</button>
+
+<button data-qa-h="3" type="button" aria-pressed="false" style="font: inherit; font-size: 14px; font-weight: 500; min-height: 48px; border-radius: 12px; cursor: pointer; background: #0D1526; color: #C3CEDF; border: 1px solid #26324A">المصانع والإنتاج</button>
+
+</div>
+</fieldset>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="lbl" style="margin-bottom: 10px">عدد الفنيين</legend>
+<div role="radiogroup" style="display: flex; gap: 6px; background: #0D1526; border: 1px solid #26324A; border-radius: 12px; padding: 4px">
+
+<button data-qa-h="4" type="button" role="radio" aria-checked="false" style="flex: 1; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: 14px; height: 42px; border-radius: 9px; border: none; cursor: pointer; background: transparent; color: #C3CEDF">1–5</button>
+
+<button data-qa-h="5" type="button" role="radio" aria-checked="true" style="flex: 1; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: 14px; height: 42px; border-radius: 9px; border: none; cursor: pointer; background: #2563EB; color: #FFFFFF">6–20</button>
+
+<button data-qa-h="6" type="button" role="radio" aria-checked="false" style="flex: 1; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: 14px; height: 42px; border-radius: 9px; border: none; cursor: pointer; background: transparent; color: #C3CEDF">21–50</button>
+
+<button data-qa-h="7" type="button" role="radio" aria-checked="false" style="flex: 1; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: 14px; height: 42px; border-radius: 9px; border: none; cursor: pointer; background: transparent; color: #C3CEDF">+50</button>
+
+</div>
+</fieldset>
+<div class="f"><label for="ph" class="lbl">رقم الهاتف <span style="color: #8696AE; font-weight: 400">— اختياري</span></label>
+<div style="display: flex; gap: 8px"><input id="ph" class="in" dir="ltr" placeholder="599 000 000" style="text-align: right"><span class="mono" style="flex: none; display: flex; align-items: center; padding: 0 14px; height: 50px; box-sizing: border-box; border-radius: 12px; border: 1px solid #26324A; background: #0D1526; font-size: 14px; color: #C3CEDF">+970</span></div></div>
+<div style="display: flex; gap: 10px">
+<button data-qa-h="8" type="button" style="font: inherit; height: 54px; padding: 0 22px; border-radius: 12px; border: 1px solid #26324A; background: transparent; color: #E6EDF7; font-weight: 600; cursor: pointer">رجوع</button>
+<button data-qa-h="9" type="button" style="font: inherit; flex: 1; height: 54px; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; font-size: 16px; color: #FFFFFF; background: linear-gradient(135deg, #2563EB, #1990EE 55%, #14B8A6)">إنشاء الحساب</button>
+</div>
+</form>
+
+
+
+
+</div>
+</div>
+</div>
+
+<!-- SIDE -->
+<div style="flex: 1 1 440px; min-width: 0; position: relative; overflow: hidden; background: radial-gradient(90% 60% at 10% 0%, rgba(37,99,235,0.4), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(20,184,166,0.3), transparent 60%), #0A1020; border-right: 1px solid #1A2440; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="position: relative">
+<div style="font-weight: 700; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.4; color: #FFFFFF">ما الذي ستنجزه<br><span class="grad">في أسبوع التجربة؟</span></div>
+</div>
+<ol style="position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0">
+<li style="display: flex; gap: 16px; padding-bottom: 22px; position: relative"><span style="position: absolute; right: 17px; top: 38px; bottom: 0; width: 2px; background: #22304D"></span><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: linear-gradient(135deg,#1D4ED8,#0F766E); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">1</span><span><b style="font-weight: 600; display: block">اليوم الأول</b><span style="font-size: 14px; color: #A3B1C6">المواقع والأصول الحرجة مسجّلة، ورموز QR جاهزة للطباعة.</span></span></li>
+<li style="display: flex; gap: 16px; padding-bottom: 22px; position: relative"><span style="position: absolute; right: 17px; top: 38px; bottom: 0; width: 2px; background: #22304D"></span><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #16213A; border: 1px solid #2A3E6A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">2-3</span><span><b style="font-weight: 600; display: block">الأيام 2–3</b><span style="font-size: 14px; color: #A3B1C6">الأصول مرتبطة بالخدمات الحيوية، والفريق مدعو.</span></span></li>
+<li style="display: flex; gap: 16px"><span class="mono" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #16213A; border: 1px solid #2A3E6A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">7</span><span><b style="font-weight: 600; display: block">نهاية الأسبوع</b><span style="font-size: 14px; color: #A3B1C6">أول بلاغات محللة، وأوامر عمل مرتبة حسب الأثر.</span></span></li>
+</ol>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" /></svg>بلا بطاقة ائتمان</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" /></svg>دعوة الفريق كاملًا</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid #26324A"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" /></svg>تصدير بياناتك متى شئت</span>
+</div>
+</div>
+</div>
+</body></html>
